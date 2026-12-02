@@ -676,6 +676,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .flow li { padding: 0 0 0 52px; }
 }
 @media (max-width: 560px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .tech-block, .flow-wrap { padding: 22px 14px; border-radius: 28px; }
   .tech-block h2.title, .flow-wrap h2.title { font-size: clamp(30px, 9vw, 40px); }
   .archmap { padding: 12px; }
@@ -688,6 +689,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .brand { font-size: 17px; }
   .nav .btn { display: none; }
   .btn { height: 48px; padding: 0 20px; }
+}
+
+@media (max-width: 359px) {
+  h1.display { font-size: 31px; }
+  .btn { padding: 0 16px; }
 }
 
 /* ---------- reduced motion ---------- */
@@ -735,8 +741,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap hero-grid">
     <div>
       <h1 class="display">
-        <span class="vi"><span class="ln"><i style="--i:0">Website và app</i></span><span class="ln"><i style="--i:1"><span class="hl">đã lên sóng.</span></i></span></span>
-        <span class="en"><span class="ln"><i style="--i:0">Websites and apps</i></span><span class="ln"><i style="--i:1"><span class="hl">that are live.</span></i></span></span>
+        <span class="vi"><span class="ln"><i style="--i:0">Website và app</i></span><span class="ln"><i style="--i:1"><span class="hl">đã triển khai.</span></i></span></span>
+        <span class="en"><span class="ln"><i style="--i:0">Websites and apps</i></span><span class="ln"><i style="--i:1"><span class="hl">in production.</span></i></span></span>
       </h1>
       <p class="sub fade-up" style="--d:.75s">
         <span class="vi">Từ website doanh nghiệp đến app iOS và Android đã có trên App Store và Google Play.</span>
