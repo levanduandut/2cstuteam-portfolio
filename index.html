@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2cStuTeam Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0B7A53">
+<meta name="description" content="Website và ứng dụng di động do 2cStuTeam thực hiện. Websites and mobile apps built by 2cStuTeam.">
+<style>
+/*
+  Light theme only (requested). One accent colour: emerald green.
+  Shape system: cards 22px, images 14px, buttons and chips full pill.
+*/
+:root {
+  --bg: #F7F8FA;
+  --surface: #FFFFFF;
+  --surface-2: #EDEFF3;
+  --ink: #0F1115;
+  --muted: #565C69;
+  --line: #E1E4EA;
+  --accent: #0B7A53;
+  --accent-tint: #E2F4EA;
+  --accent-soft: #A6D9C0;
+  --shadow: 0 30px 60px -28px rgba(24, 34, 66, .28), 0 8px 18px -10px rgba(24, 34, 66, .14);
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --r-card: 22px;
+  --r-img: 14px;
+  --pad: clamp(20px, 5vw, 72px);
+  --font: "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html:not(.lenis) { scroll-behavior: smooth; }
+/* Lenis smooth scroll (required rules) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+html[lang="vi"] .en { display: none !important; }
+html[lang="en"] .vi { display: none !important; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+
+/* scroll progress (CSS scroll-driven, no scroll listener) */
+.progress { position: fixed; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; }
+@supports (animation-timeline: scroll()) {
+  .progress { animation: grow linear both; animation-timeline: scroll(root); }
+}
+@keyframes grow { to { transform: scaleX(1); } }
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 50;
+  width: min(1180px, calc(100% - 28px)); height: 60px; padding: 0 10px 0 22px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: rgba(255, 255, 255, .78); backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(225, 228, 234, .9); border-radius: 999px;
+  box-shadow: 0 14px 34px -20px rgba(24, 34, 66, .35);
+  animation: drop .9s var(--ease) both .1s;
+}
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -24px); } }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; font-size: 19px; white-space: nowrap; }
+.logo-mark { width: 34px; height: 34px; flex: none; border-radius: 10px; box-shadow: 0 8px 16px -8px rgba(6, 87, 59, .6); transition: transform .6s var(--ease); }
+.brand:hover .logo-mark { transform: rotate(-8deg) scale(1.08); }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+.foot-brand .logo-mark { width: 24px; height: 24px; border-radius: 7px; box-shadow: none; }
+.links { display: flex; gap: 6px; }
+.links a { padding: 8px 14px; border-radius: 999px; font-size: 15px; color: var(--muted); transition: background .25s, color .25s; white-space: nowrap; }
+.links a:hover { background: var(--surface-2); color: var(--ink); }
+.nav-end { display: flex; align-items: center; gap: 8px; }
+.links .menu-cta { display: none; }
+.menu-btn { display: none; width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #fff; cursor: pointer; position: relative; padding: 0; transition: background .3s, border-color .3s; }
+.menu-btn:hover { border-color: var(--ink); }
+.menu-btn span { position: absolute; left: 13px; right: 13px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .45s var(--ease), opacity .25s; }
+.menu-btn span:nth-child(1) { top: 15px; } .menu-btn span:nth-child(2) { top: 21px; } .menu-btn span:nth-child(3) { top: 27px; }
+.nav.open .menu-btn span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav.open .menu-btn span:nth-child(2) { opacity: 0; }
+.nav.open .menu-btn span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.lang { display: flex; padding: 3px; border-radius: 999px; background: var(--surface-2); }
+.lang button { font: inherit; font-size: 13px; font-weight: 600; border: 0; background: none; color: var(--muted); padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background .3s var(--ease), color .3s; }
+html[lang="vi"] .lang [data-l="vi"], html[lang="en"] .lang [data-l="en"] { background: var(--ink); color: #fff; }
+
+/* ---------- buttons ---------- */
+.btn {
+  --mx: 0px; --my: 0px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; padding: 0 26px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 16px;
+  white-space: nowrap; cursor: pointer; border: 1px solid transparent;
+  transform: translate(var(--mx), var(--my)); transition: transform .35s var(--ease), background .3s, box-shadow .3s, color .3s;
+}
+.btn:active { transform: translate(var(--mx), var(--my)) scale(.97); }
+.btn.sm { height: 44px; padding: 0 20px; font-size: 15px; }
+.btn.primary { background: var(--ink); color: #fff; box-shadow: 0 16px 30px -16px rgba(15, 17, 21, .6); }
+.btn.primary:hover { background: var(--accent); box-shadow: 0 18px 34px -14px rgba(11, 122, 83, .65); }
+.btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.accent { background: var(--accent); color: #fff; }
+.btn.accent:hover { background: var(--ink); }
+.arrow { display: inline-block; transition: transform .35s var(--ease); }
+.btn:hover .arrow, .more:hover .arrow { transform: translateX(5px); }
+
+/* ---------- hero ---------- */
+.hero { position: sticky; top: 0; z-index: 0; min-height: 100dvh; padding: 96px 0 84px; display: flex; align-items: center; overflow: clip; --px: 0; --py: 0;
+  background: radial-gradient(1100px 680px at 88% 8%, #E6F5EC 0%, transparent 62%), radial-gradient(800px 520px at 0% 100%, #ECEEF4 0%, transparent 62%), var(--bg); }
+.hero-grid { will-change: transform, opacity; }
+@supports (animation-timeline: scroll()) {
+  .hero-grid { animation: heroOut linear both; animation-timeline: scroll(root); animation-range: 0px 85vh; }
+  .mark { animation: markOut linear both, markIn 1.6s var(--ease) .1s backwards; animation-timeline: scroll(root), auto; animation-range: 0px 100vh, normal; }
+}
+@keyframes heroOut { to { opacity: .0; transform: translateY(-60px) scale(.95); } }
+@keyframes markOut { to { transform: translateY(-14vh); opacity: .6; } }
+@keyframes markIn { from { transform: translateY(40%); opacity: 0; } }
+/* giant wordmark, cropped by the hero bottom like the m lab hero */
+.mark { position: absolute; left: 0; right: 0; bottom: -.06em; text-align: center; font-weight: 800; letter-spacing: -.065em; line-height: .8;
+  font-size: clamp(70px, 14.2vw, 250px); color: #E3E6ED; pointer-events: none; user-select: none; white-space: nowrap; }
+/* glass bubbles (web approximation of a glass material) */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; z-index: 1;
+  background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.98) 0 8%, rgba(255,255,255,.55) 18%, rgba(226,244,234,.5) 45%, rgba(166,217,192,.38) 78%, rgba(11,122,83,.10) 100%);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: inset -12px -16px 34px rgba(11,122,83,.14), inset 10px 12px 26px rgba(255,255,255,.95), 0 30px 54px -26px rgba(11,122,83,.38);
+  transform: translate3d(calc(var(--px) * var(--k, 20) * 1px), calc(var(--py) * var(--k, 20) * 1px), 0);
+  transition: transform .8s var(--ease); }
+.orb i { position: absolute; inset: 0; border-radius: inherit; animation: bob var(--t, 9s) ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-22px); } }
+.o1 { width: 150px; height: 150px; left: 3%; top: 16%; --k: 30; --t: 10s; }
+.o2 { width: 86px; height: 86px; left: 46%; top: 11%; --k: -24; --t: 8s; }
+.o3 { width: 210px; height: 210px; right: 2%; bottom: 14%; --k: 40; --t: 12s; }
+.o4 { width: 58px; height: 58px; left: 41%; bottom: 20%; --k: -34; --t: 7s; }
+.o5 { width: 110px; height: 110px; right: 30%; top: 5%; --k: 18; --t: 11s; }
+.blob { position: absolute; border-radius: 50%; opacity: .8; pointer-events: none; will-change: transform; }
+.blob.a { width: 520px; height: 520px; right: -120px; top: 40px; background: radial-gradient(circle, #D3EDE0 0%, transparent 70%); animation: drift 18s ease-in-out infinite alternate; }
+.blob.b { width: 420px; height: 420px; left: -140px; bottom: -80px; background: radial-gradient(circle, #E4E8F1 0%, transparent 70%); animation: drift 22s ease-in-out infinite alternate-reverse; }
+@keyframes drift { to { transform: translate(60px, -40px) scale(1.15); } }
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+h1.display { font-size: clamp(38px, 4.2vw, 66px); line-height: 1.02; letter-spacing: -.045em; font-weight: 800; }
+.ln { display: block; overflow: hidden; white-space: nowrap; padding-bottom: .08em; }
+.ln i { display: block; font-style: normal; transform: translateY(110%); animation: rise 1.1s var(--ease) forwards; animation-delay: calc(.25s + var(--i, 0) * .12s); }
+@keyframes rise { to { transform: none; } }
+.hl { color: var(--accent); }
+.sub { margin-top: 24px; max-width: 46ch; font-size: 19px; color: var(--muted); }
+.cta { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+.fade-up { opacity: 0; transform: translateY(22px); animation: fadeup .9s var(--ease) forwards; animation-delay: var(--d, .6s); }
+@keyframes fadeup { to { opacity: 1; transform: none; } }
+
+.stage { position: relative; z-index: 2; aspect-ratio: 1.08 / 1; }
+.frame {
+  position: absolute; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: var(--shadow); overflow: hidden;
+  transform: translate3d(calc(var(--px) * var(--k) * 1px), calc(var(--py) * var(--k) * 1px), 0);
+  transition: transform .5s var(--ease);
+}
+.frame .bar { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; height: 28px; display: flex; align-items: center; padding: 0 14px; font: 12px var(--mono); color: var(--muted); border-bottom: 1px solid var(--line); background: #FBFBFC; }
+.frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.f-mlab { left: 0; top: 0; width: 42%; --k: -22; z-index: 1; }
+.f-zoom { right: 0; top: 5%; width: 42%; --k: 26; z-index: 2; }
+.f-main { left: 21%; top: 26%; width: 56%; --k: 14; z-index: 4; }
+.f-kohaku { left: 0; bottom: 0; width: 34%; --k: -30; z-index: 3; }
+.f-ia { left: 33%; bottom: 0; width: 34%; --k: 20; z-index: 5; }
+.f-meta { right: 0; bottom: 0; width: 34%; --k: 34; z-index: 3; }
+@keyframes float { to { translate: 0 -12px; } }
+.pop { opacity: 0; scale: .92; animation: pop 1.2s var(--ease) var(--d, .5s) forwards, float 7s ease-in-out infinite alternate; }
+.pop.d2 { animation: pop 1.2s var(--ease) var(--d, .5s) forwards, float 9s ease-in-out -3s infinite alternate; }
+.pop.d3 { animation: pop 1.2s var(--ease) var(--d, .5s) forwards, float 8s ease-in-out -5s infinite alternate; }
+@keyframes pop { to { opacity: 1; scale: 1; } }
+
+/* hover: glowing border that follows the cursor, shine sweep, lifted chips */
+.site::after, .cp::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), var(--accent), transparent 62%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.site:hover::after, .cp:hover::after { opacity: 1; }
+.site .shot { position: relative; }
+.site .shot::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%); transition: transform 1.1s var(--ease); }
+.site:hover .shot::after { transform: translateX(130%); }
+.site h3 { transition: color .35s, letter-spacing .5s var(--ease); }
+.site:hover h3 { color: var(--accent); }
+.site .chip, .panel .chip, .cp .chip { transition: transform .45s var(--ease), background .3s, color .3s, border-color .3s; }
+.site:hover .chip { background: var(--accent-tint); color: var(--accent); }
+.site:hover .chip:nth-child(2), .panel:hover .chip:nth-child(2), .cp:hover .chip:nth-child(2) { transition-delay: .05s; }
+.site:hover .chip, .panel:hover .chip, .cp:hover .chip { transform: translateY(-3px); }
+.more { position: relative; }
+.more::before { content: ""; position: absolute; left: 0; right: 24px; bottom: -3px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--ease); }
+.more:hover::before, .site:hover .more::before { transform: scaleX(1); }
+.panel:hover .chip { background: #fff; border-color: color-mix(in srgb, var(--c) 45%, var(--line)); }
+.panel .btn.ghost { transition: transform .35s var(--ease), background .3s, color .3s, border-color .3s, box-shadow .3s; }
+.panel .btn.ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 14px 24px -14px rgba(15, 17, 21, .55); }
+.logo { position: relative; overflow: hidden; }
+.logo:hover img { animation: logoPop .6s var(--ease); }
+@keyframes logoPop { 40% { transform: scale(1.35) rotate(-8deg); } }
+.tab i { transition: transform .5s var(--ease), color .3s; }
+.tab:hover i { transform: scale(1.18) rotate(-6deg); }
+.nda { position: relative; }
+/* page sheet that slides over the sticky hero */
+.sheet { position: relative; z-index: 2; background: var(--bg); border-radius: 44px 44px 0 0; margin-top: -44px; box-shadow: 0 -30px 60px -40px rgba(24, 34, 66, .25); overflow: clip; }
+/* shared page background: stays in the viewport while the sheet scrolls (sticky), content paints above it */
+.page-bg { position: sticky; top: 0; height: 100dvh; margin-bottom: -100dvh; z-index: -1; pointer-events: none; overflow: hidden; --mx: 62%; --my: 28%; }
+.pb { position: absolute; border-radius: 50%; opacity: .85; will-change: transform; }
+.pb.a { width: 680px; height: 680px; right: -170px; top: -140px; background: radial-gradient(circle, #CDEBDD, transparent 68%); animation: drift 26s ease-in-out infinite alternate; }
+.pb.b { width: 720px; height: 720px; left: -240px; top: 34%; background: radial-gradient(circle, #CFD8EE, transparent 68%); animation: drift 32s ease-in-out infinite alternate-reverse; }
+.pb.c { width: 560px; height: 560px; right: 8%; bottom: -230px; background: radial-gradient(circle, #D8EFE3, transparent 68%); animation: drift 28s ease-in-out infinite alternate; }
+.pgrid { position: absolute; inset: 0;
+  background-image: linear-gradient(to right, rgba(15, 17, 21, .055) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 17, 21, .055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 80% at 50% 35%, #000 0%, transparent 88%); mask-image: radial-gradient(ellipse 95% 80% at 50% 35%, #000 0%, transparent 88%); }
+.pgrid.hl { opacity: 0; transition: opacity .6s; background-image: linear-gradient(to right, rgba(11, 122, 83, .42) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 122, 83, .42) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(280px circle at var(--mx) var(--my), #000 0%, transparent 70%); mask-image: radial-gradient(280px circle at var(--mx) var(--my), #000 0%, transparent 70%); }
+.page-bg.live .pgrid.hl { opacity: 1; }
+.spot { position: absolute; inset: 0; background: radial-gradient(560px circle at var(--mx) var(--my), rgba(11, 122, 83, .11), transparent 66%); }
+/* ---------- tech marquee (the only marquee) ---------- */
+.tech { border-bottom: 1px solid var(--line); background: var(--surface); border-radius: 44px 44px 0 0; overflow: hidden; padding: 34px 0 28px;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.tech-track { display: flex; gap: 0; width: max-content; animation: slide 38s linear infinite; }
+.tech:hover .tech-track { animation-play-state: paused; }
+.tech img { height: 30px; width: auto; margin-right: 64px; filter: grayscale(1); opacity: .55; transition: opacity .3s, filter .3s; }
+.tech img:hover { filter: none; opacity: 1; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- section basics ---------- */
+section { position: relative; }
+.pad { padding: clamp(64px, 8vw, 112px) 0; }
+h2.title { font-size: clamp(38px, 5.6vw, 84px); line-height: 1.04; letter-spacing: -.04em; font-weight: 800; max-width: 18ch; }
+.lead { margin-top: 20px; max-width: 54ch; color: var(--muted); font-size: 18px; }
+.split .w { white-space: nowrap; display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .1em .14em 0; margin: 0 -.1em -.14em 0; }
+.split .w i { display: inline-block; font-style: normal; transform: translateY(108%); transition: transform 1.1s var(--ease); transition-delay: calc(var(--k, 0) * 55ms); }
+.split.in .w i { transform: none; }
+.reveal { opacity: 0; translate: 0 34px;
+  transition: opacity .9s var(--ease), translate .9s var(--ease), transform .5s var(--ease), box-shadow .4s, border-color .3s; transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s, 0s; }
+.reveal.in { opacity: 1; translate: none; }
+
+#websites { background: none; }
+/* ---------- websites bento ---------- */
+.bento { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto auto; gap: 22px; }
+.site {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 50%;
+  position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-card); padding: 14px; overflow: hidden;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), box-shadow .4s, border-color .3s;
+}
+.site::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--gx) var(--gy), rgba(11, 122, 83, .10), transparent 60%); }
+.site:hover { box-shadow: var(--shadow); border-color: var(--accent-soft); }
+.site:hover::before { opacity: 1; }
+.site .shot { clip-path: inset(0 0 100% 0 round var(--r-img)); transition: clip-path 1.4s var(--ease) .2s; }
+.site.in .shot { clip-path: inset(0 round var(--r-img)); }
+.site .shot { overflow: hidden; border-radius: var(--r-img); background: var(--surface-2); flex: 1; min-height: 190px; }
+.site .shot img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.site:hover .shot img { transform: scale(1.06); }
+.site .body { padding: 20px 8px 8px; }
+.site h3 { font-size: 26px; letter-spacing: -.03em; line-height: 1.15; }
+.site p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.site .works { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.site .works a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.site .row { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.more.stretch::after { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); }
+.site .works a { position: relative; z-index: 2; }
+.more { display: inline-flex; gap: 8px; font-weight: 600; font-size: 15px; color: var(--accent); white-space: nowrap; }
+.s1 { grid-column: 1 / 8; grid-row: 1 / 3; }
+.s2 { grid-column: 8 / 13; }
+.s3 { grid-column: 8 / 13; }
+.s4 { grid-column: 1 / 7; }
+.s5 { grid-column: 7 / 13; }
+.s7 { grid-column: 1 / 7; }
+.s8 { grid-column: 7 / 13; }
+.s7 .shot, .s8 .shot { flex: none; aspect-ratio: 16 / 8.6; min-height: 0; }
+.s6 { grid-column: 1 / 13; flex-direction: row; align-items: stretch; gap: 8px; }
+.s6 .shot { flex: 1.25; aspect-ratio: auto; min-height: 280px; }
+.s6 .body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 30px; }
+.s6 h3 { font-size: clamp(30px, 3.4vw, 46px); }
+.s4 .shot, .s5 .shot { flex: none; aspect-ratio: 16 / 8.6; min-height: 0; }
+.s1 .shot { min-height: 340px; }
+.s2 .shot, .s3 .shot { flex: none; aspect-ratio: 16 / 8; min-height: 0; }
+.s1 h3 { font-size: clamp(28px, 3vw, 40px); }
+@supports (animation-timeline: view()) {
+  .site .shot img { animation: shift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  .site:hover .shot img { animation-play-state: paused; }
+}
+@keyframes shift { from { object-position: 50% 30%; } to { object-position: 50% 70%; } }
+
+.nda { margin-top: 22px; display: flex; align-items: center; gap: 20px; padding: 22px 28px; border-radius: var(--r-card); border: 1.5px dashed #C9CDD6; background: rgba(255, 255, 255, .6);
+  transition: border-color .4s, background .4s, transform .5s var(--ease); }
+.nda:hover { border-color: var(--accent); background: #fff; transform: translateY(-3px); }
+.nda .ic { flex: none; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 26px; background: var(--accent-tint); color: var(--accent); transition: transform .5s var(--ease); }
+.nda:hover .ic { transform: rotate(-8deg) scale(1.08); }
+.nda b { display: block; font-size: 19px; letter-spacing: -.02em; }
+.nda p { margin-top: 2px; color: var(--muted); font-size: 15.5px; max-width: 72ch; }
+/* ---------- apps: all products visible in one grid ---------- */
+.pan { padding: clamp(64px, 8vw, 112px) 0; background: linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .18) 100%); border-block: 1px solid rgba(225, 228, 234, .9); position: relative; overflow: clip; }
+.pan-head { margin: 0 0 48px; }
+.pan-head h2 { max-width: 14ch; font-size: clamp(38px, 5.6vw, 84px); }
+.apps-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+.apps-grid .panel { grid-column: span 3; }
+.apps-grid .panel:nth-child(-n+3) { grid-column: span 4; min-height: 470px; }
+.apps-grid .panel:nth-child(-n+3) .app-icon { width: 96px; height: 96px; border-radius: 24px; }
+.apps-grid .panel:nth-child(-n+3) h3 { font-size: clamp(34px, 3.6vw, 54px); }
+.apps-grid .panel:nth-child(n+4) h3 { font-size: clamp(26px, 2.2vw, 36px); white-space: nowrap; }
+.apps-grid .panel:nth-child(n+4) .btns { gap: 8px; flex-wrap: nowrap; }
+.apps-grid .panel:nth-child(n+4) .btn.sm { height: 40px; padding: 0 14px; font-size: 14px; gap: 6px; flex: 1 1 auto; min-width: 0; }
+.apps-grid .panel:nth-child(n+4) .btn.sm i { font-size: 16px; }
+
+/* app card: white sheet, brand-coloured glow taken from the app icon, oversized icon watermark */
+.panel {
+  --c: #999; --rx: 0deg; --ry: 0deg;
+  position: relative; isolation: isolate; min-width: 0; min-height: 420px; padding: 28px;
+  border-radius: var(--r-card); background: #fff; border: 1px solid var(--line); overflow: hidden;
+  display: flex; flex-direction: column;
+  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .5s var(--ease), box-shadow .5s, border-color .4s;
+}
+.panel::before { content: ""; position: absolute; inset: 0; z-index: -2; transition: transform 1.2s var(--ease);
+  background: radial-gradient(560px 380px at 100% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 70%),
+              radial-gradient(420px 300px at 0% 100%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%); }
+.panel::after { content: ""; position: absolute; right: -58px; bottom: -58px; width: 270px; height: 270px; z-index: -1; border-radius: 66px;
+  background: var(--icon) center / cover; opacity: .1; transform: rotate(-14deg);
+  transition: transform 1.2s var(--ease), opacity .6s; }
+.panel:hover { box-shadow: 0 40px 70px -34px color-mix(in srgb, var(--c) 55%, rgba(24, 34, 66, .4)); border-color: color-mix(in srgb, var(--c) 40%, var(--line)); }
+.panel:hover::before { transform: scale(1.08); }
+.panel:hover::after { transform: rotate(-5deg) scale(1.12); opacity: .17; }
+.p-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.app-icon { width: 84px; height: 84px; border-radius: 22px; object-fit: cover; box-shadow: 0 22px 34px -16px color-mix(in srgb, var(--c) 70%, #101828), 0 0 0 1px rgba(15, 17, 21, .07); transition: transform .7s var(--ease); }
+.panel:hover .app-icon { transform: translateY(-6px) rotate(-5deg) scale(1.05); }
+.platform { font-size: 13px; font-weight: 600; color: var(--ink); padding: 7px 14px; border-radius: 999px; background: rgba(255, 255, 255, .92); border: 1px solid var(--line); white-space: nowrap; }
+.panel h3 { margin-top: 26px; font-size: clamp(30px, 3.1vw, 46px); line-height: .98; letter-spacing: -.05em; font-weight: 800; }
+.desc { margin-top: 12px; max-width: 40ch; color: var(--muted); font-size: 16px; }
+.panel .foot { display: flex; flex-direction: column; gap: 14px; margin-top: auto; padding-top: 24px; }
+.panel .chip { background: rgba(255, 255, 255, .8); border: 1px solid var(--line); }
+.panel .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.panel .btn.ghost { gap: 8px; }
+.panel .btn.ghost i { font-size: 18px; }
+
+/* ---------- capabilities ---------- */
+.caps2 { margin-top: 56px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+.cp { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card); padding: 34px; min-height: 320px; display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--surface);
+  transition: transform .5s var(--ease), box-shadow .5s, border-color .3s; }
+.cp:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.cp .ic { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font-size: 32px; background: var(--accent-tint); color: var(--accent); transition: transform .6s var(--ease), background .3s, color .3s; }
+.cp:hover .ic { transform: rotate(-8deg) scale(1.08); background: var(--accent); color: #fff; }
+.cp .wm { position: absolute; right: -28px; bottom: -34px; font-size: 230px; line-height: 1; color: var(--ink); opacity: .05; z-index: -1; transform: rotate(-10deg); transition: transform 1s var(--ease), opacity .5s; }
+.cp:hover .wm { transform: rotate(-2deg) scale(1.08); opacity: .08; }
+.cp h3 { margin-top: auto; padding-top: 40px; font-size: clamp(26px, 2.6vw, 36px); letter-spacing: -.035em; line-height: 1.1; }
+.cp p { margin-top: 12px; color: var(--muted); max-width: 46ch; }
+.cp .chips { margin-top: 20px; }
+.cp .chip { background: rgba(255, 255, 255, .85); border: 1px solid var(--line); }
+.c-a { grid-column: 1 / 8; background: linear-gradient(135deg, #fff 0%, #EEF8F2 100%); }
+.c-b { grid-column: 8 / 13; background: var(--accent-tint); border-color: var(--accent-soft); }
+.c-c { grid-column: 1 / 6; background: var(--surface-2); }
+.c-d { grid-column: 6 / 13; background: var(--accent); border-color: var(--accent); color: #fff; }
+.c-d p { color: rgba(255, 255, 255, .9); }
+.c-d .ic { background: rgba(255, 255, 255, .2); color: #fff; }
+.c-d:hover .ic { background: #fff; color: var(--accent); }
+.c-d .wm { color: #fff; opacity: .12; }
+.c-d .chip { background: rgba(255, 255, 255, .18); color: #fff; border-color: rgba(255, 255, 255, .35); }
+
+/* professional backdrop for capabilities, technology and process */
+#skills { position: relative; background: none; }
+#skills > .wrap { position: relative; z-index: 1; }
+/* technology: tabbed architecture */
+.tech-block { margin-top: clamp(72px, 9vw, 130px); position: relative; padding: clamp(28px, 4.2vw, 64px); border-radius: 40px; border: 1px solid #DCE0EA; overflow: hidden; isolation: isolate;
+  background: linear-gradient(145deg, #EEF1F7 0%, #F8F9FC 55%, #EAF6EF 100%); box-shadow: 0 50px 90px -60px rgba(24, 34, 66, .45), inset 0 1px 0 #fff; }
+.tech-block::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(rgba(15, 17, 21, .13) 1px, transparent 1.2px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(120deg, #000 0%, transparent 55%); mask-image: linear-gradient(120deg, #000 0%, transparent 55%); }
+.tech-block::after { content: ""; position: absolute; right: -140px; top: -140px; width: 460px; height: 460px; border-radius: 50%; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, rgba(11, 122, 83, .16), transparent 68%); }
+.tech-block h2.title { max-width: 26ch; }
+#cases h2.title { max-width: 24ch; }
+.stack { margin-top: 48px; display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+.tabs { display: flex; flex-direction: column; gap: 10px; position: relative; }
+.tab { all: unset; box-sizing: border-box; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: 18px; border: 1px solid #DCE0EA; background: rgba(255, 255, 255, .92); transition: background .35s var(--ease), color .35s, border-color .35s, transform .35s var(--ease), box-shadow .35s; }
+.tab:hover { transform: translateX(4px); border-color: var(--ink); }
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tab i { font-size: 26px; color: var(--accent); flex: none; transition: color .3s; }
+.tab b { display: block; font-size: 18px; letter-spacing: -.02em; }
+.tab small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); transition: color .3s; }
+.tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); transform: translateX(8px); box-shadow: 0 24px 40px -24px rgba(15, 17, 21, .6); }
+.tab[aria-selected="true"] i { color: #fff; }
+.tab[aria-selected="true"] small { color: rgba(255, 255, 255, .72); }
+.pane { position: relative; border-radius: var(--r-card); border: 1px solid #DCE0EA; background: #fff; box-shadow: 0 30px 60px -40px rgba(24, 34, 66, .35); padding: clamp(24px, 3vw, 40px); overflow: hidden; min-height: 460px; }
+.pane::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(520px 340px at 100% 0%, rgba(11, 122, 83, .10), transparent 70%); }
+.pane > * { position: relative; }
+.pane[hidden] { display: none; }
+.pane.show { animation: paneIn .7s var(--ease) both; }
+@keyframes paneIn { from { opacity: 0; transform: translateY(18px); } }
+.pane h3 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -.04em; line-height: 1.05; }
+.pane .lede { margin-top: 12px; color: var(--muted); max-width: 56ch; }
+.logos { margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; font-weight: 600; transition: transform .4s var(--ease), border-color .3s, background .3s; }
+.logo img { width: 22px; height: 22px; object-fit: contain; }
+.logo:hover { transform: translateY(-3px); border-color: var(--accent-soft); background: #fff; }
+.points { margin: 28px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; }
+.points li { position: relative; padding-left: 28px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.points li::before { content: ""; position: absolute; left: 0; top: .5em; width: 14px; height: 8px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translateY(-30%); }
+.points li span { color: var(--muted); }
+
+
+
+.pat-block { margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 64px); border-top: 1.5px dashed #BFC8D6; }
+.sub-title { margin: 0; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.06; letter-spacing: -.04em; font-weight: 800; max-width: 24ch; }
+.pat-block .lead { max-width: 70ch; }
+
+/* architecture map */
+.archmap { margin-top: 44px; border-radius: var(--r-card); border: 1px solid #DCE0EA; background: rgba(255, 255, 255, .78); padding: clamp(18px, 2.4vw, 30px); box-shadow: 0 30px 60px -44px rgba(24, 34, 66, .35); }
+.am-row { display: flex; align-items: center; gap: 0; }
+.am-node { flex: 1 1 0; min-width: 0; padding: 16px 16px; border-radius: 16px; background: #fff; border: 1px solid #DCE0EA; transition: transform .45s var(--ease), border-color .3s, box-shadow .4s; }
+.am-node:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 22px 36px -24px rgba(11, 122, 83, .55); }
+.am-node.hi { background: linear-gradient(160deg, #fff, var(--accent-tint)); border-color: var(--accent-soft); }
+.am-node i { font-size: 22px; color: var(--accent); display: block; margin-bottom: 8px; }
+.am-node b { display: block; font-size: 15px; letter-spacing: -.01em; }
+.am-node small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.am-col { flex: 1.15 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.am-link { flex: 0 0 34px; height: 2px; position: relative; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 12px); background-size: 12px 2px; animation: flow 1s linear infinite; }
+.am-link::after { content: ""; position: absolute; right: -1px; top: -4px; width: 8px; height: 8px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+@keyframes flow { to { background-position: 12px 0; } }
+.am-bar { margin-top: 14px; display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14px; }
+.am-bar i { font-size: 20px; color: #7ED6AE; flex: none; }
+.am-bar b { flex: none; }
+.am-bar span { color: rgba(255, 255, 255, .78); }
+.am-rail { margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.am-rail span { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-radius: 12px; background: var(--accent-tint); color: #064E36; font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+.am-rail i { font-size: 20px; flex: none; }
+/* principles inside each tab */
+.prs { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pr { padding: 18px 20px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); transition: transform .4s var(--ease), border-color .3s, background .3s; }
+.pr:hover { transform: translateY(-3px); border-color: var(--accent-soft); background: #fff; }
+.pr b { display: block; font-size: 16.5px; letter-spacing: -.015em; color: var(--ink); }
+.pr p { margin-top: 6px; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+@media (max-width: 960px) {
+  .am-row { flex-direction: column; align-items: stretch; }
+  .am-link { flex: 0 0 22px; width: 2px; height: 22px; align-self: center; background: repeating-linear-gradient(180deg, var(--accent) 0 6px, transparent 6px 12px); background-size: 2px 12px; animation-name: flowY; }
+  .am-link::after { right: auto; left: -3px; top: auto; bottom: -1px; transform: rotate(135deg); }
+  .am-rail { grid-template-columns: 1fr 1fr; }
+  .am-bar { flex-wrap: wrap; }
+  .prs { grid-template-columns: 1fr; }
+}
+@keyframes flowY { to { background-position: 0 12px; } }
+
+
+/* accordions (case studies and FAQ) */
+.acc { margin-top: 48px; display: flex; flex-direction: column; gap: 14px; }
+.acc-item { border: 1px solid #DCE0EA; border-radius: 22px; background: rgba(255, 255, 255, .86); overflow: hidden; transition: border-color .3s, box-shadow .5s, background .3s; }
+.acc-item:hover { border-color: var(--accent-soft); }
+.acc-item.open { border-color: var(--accent-soft); background: #fff; box-shadow: var(--shadow); }
+.acc-head { all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 20px; padding: 22px 26px; }
+.acc-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; border-radius: 22px; }
+.acc-ic { flex: none; width: 60px; height: 60px; border-radius: 16px; object-fit: cover; box-shadow: 0 14px 24px -14px rgba(24, 34, 66, .5), 0 0 0 1px rgba(15, 17, 21, .07); transition: transform .6s var(--ease); }
+.acc-item.open .acc-ic, .acc-head:hover .acc-ic { transform: rotate(-6deg) scale(1.06); }
+.mono-ic { display: grid; place-items: center; background: var(--ink); color: #fff; font-weight: 800; font-size: 28px; letter-spacing: -.04em; }
+.acc-title { flex: 1; min-width: 0; }
+.acc-title b { display: block; font-size: clamp(19px, 2vw, 27px); letter-spacing: -.03em; line-height: 1.18; }
+.acc-title small { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+.acc-plus { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 18px; background: #fff; transition: transform .5s var(--ease), background .3s, color .3s, border-color .3s; }
+.acc-head:hover .acc-plus { border-color: var(--accent); }
+.acc-item.open .acc-plus { transform: rotate(135deg); background: var(--accent); color: #fff; border-color: var(--accent); }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .65s var(--ease); }
+.acc-item.open .acc-body { grid-template-rows: 1fr; }
+.acc-body > div { overflow: hidden; min-height: 0; }
+.acc-inner { padding: 0 26px 28px; visibility: hidden; opacity: 0; transform: translateY(10px); transition: visibility 0s .65s, opacity .4s, transform .5s var(--ease); }
+.acc-item.open .acc-inner { visibility: visible; opacity: 1; transform: none; transition: visibility 0s, opacity .6s .15s, transform .7s var(--ease) .1s; }
+.cs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px; border-top: 1px solid var(--line); padding-top: 24px; }
+.cs h5 { margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+.cs p { font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.cs .chips { margin-top: 2px; }
+.cs .chip { background: var(--bg); border: 1px solid var(--line); }
+.acc-answer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 16.5px; line-height: 1.65; color: var(--muted); max-width: 70ch; }
+
+/* engagement models */
+.eng { margin-top: 48px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; }
+.em { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-card); border: 1px solid #DCE0EA; background: rgba(255, 255, 255, .88); padding: 32px; display: flex; flex-direction: column; transition: transform .5s var(--ease), box-shadow .5s, border-color .3s; }
+.em:hover { transform: translateY(-6px); box-shadow: var(--shadow); border-color: var(--accent-soft); }
+.em .ic { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; font-size: 28px; background: var(--accent-tint); color: var(--accent); transition: transform .6s var(--ease), background .3s, color .3s; }
+.em:hover .ic { transform: rotate(-8deg) scale(1.08); background: var(--accent); color: #fff; }
+.em h3 { margin-top: 22px; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.035em; line-height: 1.1; }
+.em .for { margin-top: 10px; color: var(--muted); }
+.em ul { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.em li { position: relative; padding-left: 26px; font-size: 15.5px; line-height: 1.5; }
+.em li::before { content: ""; position: absolute; left: 0; top: .45em; width: 13px; height: 7px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg) translateY(-30%); }
+.em .wm { position: absolute; right: -30px; bottom: -36px; font-size: 250px; line-height: 1; color: var(--accent); opacity: .08; z-index: -1; transform: rotate(-10deg); transition: transform 1s var(--ease), opacity .5s; }
+.em:hover .wm { transform: rotate(-2deg) scale(1.08); opacity: .13; }
+.em-a { grid-column: 1 / 7; grid-row: span 2; background: linear-gradient(150deg, #fff, var(--accent-tint)); }
+.em-b, .em-c { grid-column: 7 / 13; }
+.eng-note { margin-top: 18px; color: var(--muted); font-size: 15px; }
+
+/* faq */
+.faq { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+.faq .acc { margin-top: 0; }
+.faq-side { position: sticky; top: 110px; }
+
+/* contact brief form */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.contact h2 { font-size: clamp(40px, 6.2vw, 92px); }
+.brief { border-radius: 28px; border: 1px solid #DCE0EA; background: rgba(255, 255, 255, .92); padding: clamp(22px, 3vw, 36px); box-shadow: var(--shadow); display: grid; gap: 18px; }
+.brief label, .brief legend { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--ink); padding: 0; }
+.brief fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.brief input[type="text"], .brief select, .brief textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: #fff; border: 1.5px solid #B9C0CC; border-radius: 14px; padding: 13px 15px; transition: border-color .25s, box-shadow .25s; }
+.brief textarea { min-height: 120px; resize: vertical; }
+.brief input:focus, .brief select:focus, .brief textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint); }
+.brief .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pickers { display: flex; flex-wrap: wrap; gap: 8px; }
+.pickers label { margin: 0; cursor: pointer; }
+.pickers input { position: absolute; opacity: 0; pointer-events: none; }
+.pickers label > span { display: inline-block; padding: 9px 16px; border-radius: 999px; border: 1.5px solid #B9C0CC; background: #fff; font-size: 14.5px; font-weight: 600; transition: background .3s, color .3s, border-color .3s, transform .3s var(--ease); }
+.pickers label:hover > span { border-color: var(--accent); transform: translateY(-2px); }
+.pickers input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pickers input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brief .hint { font-size: 13.5px; color: var(--muted); }
+.brief .btn { justify-self: start; }
+
+/* process: what the client receives */
+.flow .get { display: block; margin-top: 12px; padding: 9px 12px; border-radius: 12px; background: rgba(255, 255, 255, .85); border: 1px solid var(--accent-soft); font-size: 13.5px; line-height: 1.45; color: #064E36; }
+.flow .get b { display: block; font-size: 12px; letter-spacing: .02em; color: var(--accent); margin-bottom: 2px; }
+
+@media (max-width: 960px) {
+  .cs { grid-template-columns: 1fr 1fr; }
+  .em-a, .em-b, .em-c { grid-column: 1 / 13; grid-row: auto; }
+  .faq, .contact-grid { grid-template-columns: 1fr; }
+  .faq-side { position: static; }
+}
+@media (max-width: 560px) {
+  .cs { grid-template-columns: 1fr; }
+  .brief .two { grid-template-columns: 1fr; }
+  .acc-head { padding: 18px 18px; gap: 14px; }
+  .acc-inner { padding: 0 18px 22px; }
+  .acc-ic { width: 48px; height: 48px; }
+}
+
+
+/* reference pattern diagrams */
+.stat { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 14px; }
+.st-on { background: var(--accent); color: #fff; }
+.st-part { background: var(--accent-tint); color: #064E36; border: 1px solid var(--accent-soft); }
+.st-ref { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.dg { margin-top: 24px; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); }
+.dg .am-node { padding: 13px 13px; }
+.dg .am-node small { font-size: 12px; }
+.dg .am-link { flex: 0 0 22px; }
+.dg .am-bar { margin-top: 0; }
+.dg-down { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 30px; color: var(--muted); font-size: 12.5px; }
+.dg-down > span { width: 2px; height: 22px; background: repeating-linear-gradient(180deg, var(--accent) 0 5px, transparent 5px 10px); background-size: 2px 10px; animation: flowY 1s linear infinite; position: relative; }
+.dg-down > span::after { content: ""; position: absolute; left: -3px; bottom: -1px; width: 7px; height: 7px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); }
+.dg-down em { font-style: normal; }
+.dg-group { flex: 2 1 0; min-width: 0; border: 1.5px dashed var(--accent); border-radius: 16px; padding: 8px 10px 10px; background: rgba(226, 244, 234, .45); display: flex; flex-direction: column; gap: 8px; }
+.dg-cap { font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--accent); }
+.dg-gin { display: flex; gap: 8px; }
+.dg-gin .am-node { flex: 1 1 0; padding: 12px 10px; }
+.dg-gin .am-node b { font-size: 14px; }
+.dg-meta { margin-top: 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.dg-meta > div { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); }
+.dg-meta h5 { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.dg-meta p { font-size: 14.5px; line-height: 1.55; color: var(--ink); }
+.pr-chips { margin-top: 18px; }
+.pr-chips .chip { background: var(--accent-tint); color: #064E36; border: 1px solid var(--accent-soft); }
+.refs { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 14px; color: var(--muted); }
+.refs a { color: var(--accent); font-weight: 600; }
+.refs a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) {
+  .dg-gin { flex-direction: column; }
+  .dg-meta { grid-template-columns: 1fr; }
+}
+
+
+/* staged reveal: diagram blocks appear one by one in flow order, links draw between them */
+html.anim .seq:not(.play) :is(.am-node, .am-bar, .dg-down, .dg-group, .am-rail span) { opacity: 0; translate: 0 18px; scale: .94; }
+html.anim .seq:not(.play) .am-link { opacity: 0; scale: 0 1; transform-origin: 0 50%; }
+html.anim .seq :is(.am-node, .am-bar, .dg-down, .dg-group, .am-link, .am-rail span) {
+  --d: calc(var(--k, 0) * var(--st, 130ms));
+  transition: opacity .6s var(--ease) var(--d), translate .8s var(--ease) var(--d), scale .8s var(--ease) var(--d), transform .45s var(--ease), border-color .3s, box-shadow .4s;
+}
+html.anim .seq.solo :is(.am-node, .am-bar, .dg-down, .dg-group, .am-rail span):not(.seen) { opacity: 0; translate: 0 18px; scale: .94; }
+html.anim .seq.solo .am-link:not(.seen) { opacity: 0; scale: 1 0; transform-origin: 50% 0; }
+html.anim .seq.play .am-node.hi { animation: hiPulse 1.6s ease-out calc(var(--k, 0) * var(--st, 130ms) + .7s) 1 both; }
+@keyframes hiPulse { 0% { box-shadow: 0 0 0 0 rgba(11, 122, 83, .35); } 100% { box-shadow: 0 0 0 16px rgba(11, 122, 83, 0); } }
+/* tab content cascades in after a switch */
+.pane.show :is(.stat, h3, .lede, .logo, .pr, .points li, .dg-meta > div, .pr-chips .chip, .refs) { animation: itemIn .7s var(--ease) calc(var(--k, 0) * 55ms) both; }
+@keyframes itemIn { from { opacity: 0; translate: 0 16px; } }
+
+
+/* app cards: layered entrance (card lifts, brand glow blooms, icon drops in, content cascades) */
+.panel.preveal { opacity: 0; translate: 0 64px; scale: .94;
+  transition: opacity .9s var(--ease) calc(var(--i, 0) * 110ms), translate 1.1s var(--ease) calc(var(--i, 0) * 110ms), scale 1.1s var(--ease) calc(var(--i, 0) * 110ms), transform .5s var(--ease), box-shadow .5s, border-color .4s; }
+.panel.preveal.in { opacity: 1; translate: none; scale: 1; }
+.panel.preveal::before { opacity: 0; transition: opacity 1.4s var(--ease) calc(var(--i, 0) * 110ms + .1s), transform 1.2s var(--ease); }
+.panel.preveal.in::before { opacity: 1; }
+.panel.preveal::after { opacity: 0; translate: 40px 40px;
+  transition: opacity .9s var(--ease) calc(var(--i, 0) * 110ms + .5s), translate 1.2s var(--ease) calc(var(--i, 0) * 110ms + .5s), transform 1.2s var(--ease); }
+.panel.preveal.in::after { opacity: .1; translate: none; }
+.panel.preveal:hover::after { opacity: .17; }
+.panel.preveal > * { opacity: 0; translate: 0 26px;
+  transition: opacity .8s var(--ease) calc(var(--i, 0) * 110ms + .3s + var(--n, 0) * 85ms), translate .95s var(--ease) calc(var(--i, 0) * 110ms + .3s + var(--n, 0) * 85ms); }
+.panel.preveal > :nth-child(2) { --n: 1; } .panel.preveal > :nth-child(3) { --n: 2; } .panel.preveal > :nth-child(4) { --n: 3; }
+.panel.preveal.in > * { opacity: 1; translate: none; }
+.panel.preveal .app-icon { scale: .55; rotate: -16deg;
+  transition: scale 1.1s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 110ms + .3s), rotate 1.1s cubic-bezier(.34, 1.56, .64, 1) calc(var(--i, 0) * 110ms + .3s), transform .7s var(--ease); }
+.panel.preveal.in .app-icon { scale: 1; rotate: 0deg; }
+.panel.preveal .foot .chip { opacity: 0; translate: 0 10px; transition: opacity .6s var(--ease) calc(var(--i, 0) * 110ms + .95s + var(--c, 0) * 60ms), translate .7s var(--ease) calc(var(--i, 0) * 110ms + .95s + var(--c, 0) * 60ms), transform .45s var(--ease), background .3s, border-color .3s; }
+.panel.preveal.in .foot .chip { opacity: 1; translate: none; }
+
+/* delivery flow: line draws itself when it enters the viewport */
+.flow-wrap { margin-top: clamp(56px, 7vw, 96px); position: relative; padding: clamp(28px, 4.2vw, 64px); border-radius: 40px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, #FFFFFF 0%, #EAF6EF 100%); border: 1px solid var(--accent-soft); box-shadow: 0 50px 90px -60px rgba(11, 122, 83, .4); }
+.flow-wrap::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(to right, rgba(11, 122, 83, .07) 1px, transparent 1px), linear-gradient(to bottom, rgba(11, 122, 83, .07) 1px, transparent 1px); background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(200deg, #000 0%, transparent 60%); mask-image: linear-gradient(200deg, #000 0%, transparent 60%); }
+.flow { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; position: relative; counter-reset: none; }
+.flow::before, .flow::after { content: ""; position: absolute; left: 14px; right: 14px; top: 14px; height: 2px; background: #CBE4D7; }
+.flow::after { background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); transition: transform 2.2s var(--ease) .3s; }
+.flow.in::after { transform: scaleX(1); }
+.flow li { position: relative; padding-top: 52px; }
+.flow li::before { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--surface); border: 2px solid #BBDCCB; transition: background .4s, border-color .4s; transition-delay: calc(var(--i, 0) * .38s + .3s); }
+.flow.in li::before { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 6px var(--accent-tint); }
+.flow h4 { margin: 0; font-size: 20px; letter-spacing: -.025em; }
+.flow p { margin-top: 8px; font-size: 15px; color: var(--muted); }
+
+/* ---------- contact ---------- */
+.contact { text-align: left; }
+.contact h2 { font-size: clamp(44px, 8vw, 120px); max-width: 12ch; line-height: .98; letter-spacing: -.05em; }
+.contact .row { margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+.mail { font-size: clamp(18px, 2vw, 24px); font-weight: 600; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+footer { position: relative; border-top: 1px solid rgba(225, 228, 234, .9); padding: 30px 0 40px; color: var(--muted); font-size: 15px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .apps-grid .panel, .apps-grid .panel:nth-child(-n+3) { grid-column: span 6; min-height: 0; }
+  .apps-grid .panel:last-child { grid-column: span 12; }
+}
+@media (max-width: 700px) {
+  .apps-grid .panel, .apps-grid .panel:nth-child(-n+3), .apps-grid .panel:last-child { grid-column: span 12; }
+  .apps-grid .panel:nth-child(n+4) h3 { white-space: normal; }
+  .apps-grid .panel:nth-child(n+4) .btns { flex-wrap: wrap; }
+}
+@media (max-width: 960px) {
+  .menu-btn { display: block; }
+  .links { position: absolute; top: calc(100% + 10px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 10px; border-radius: 26px; background: #fff; border: 1px solid #DCE0EA; box-shadow: 0 30px 60px -28px rgba(24, 34, 66, .4);
+    opacity: 0; visibility: hidden; translate: 0 -10px; scale: .98; transform-origin: 50% 0; transition: opacity .3s, translate .45s var(--ease), scale .45s var(--ease), visibility 0s .3s; }
+  .nav.open .links { opacity: 1; visibility: visible; translate: 0 0; scale: 1; transition: opacity .3s, translate .45s var(--ease), scale .45s var(--ease), visibility 0s; }
+  .links a { padding: 15px 18px; font-size: 18px; color: var(--ink); border-radius: 16px; }
+  .links .menu-cta { display: block; margin-top: 6px; text-align: center; background: var(--accent); color: #fff; font-weight: 600; }
+  .links .menu-cta:hover { background: var(--ink); color: #fff; }
+  .links a { opacity: 0; translate: 0 8px; transition: opacity .35s, translate .5s var(--ease), background .25s, color .25s; }
+  .nav.open .links a { opacity: 1; translate: 0 0; }
+  .nav.open .links a:nth-child(2) { transition-delay: .04s; } .nav.open .links a:nth-child(3) { transition-delay: .08s; } .nav.open .links a:nth-child(4) { transition-delay: .12s; } .nav.open .links a:nth-child(5) { transition-delay: .16s; } .nav.open .links a:nth-child(6) { transition-delay: .2s; }
+  .hero { align-items: flex-start; padding-top: 96px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .stage { max-width: 640px; }
+  .bento { grid-template-columns: 1fr; }
+  .s1, .s2, .s3, .s4, .s5, .s6, .s7, .s8 { grid-column: 1; grid-row: auto; }
+  .s6 { flex-direction: column; }
+  .s6 .shot { flex: none; aspect-ratio: 16 / 8; min-height: 0; }
+  .caps2 { grid-template-columns: 1fr; }
+  .c-a, .c-b, .c-c, .c-d { grid-column: 1; min-height: 0; }
+  .stack { grid-template-columns: 1fr; }
+  .tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .tab { flex: none; } .tab small { display: none; } .tab[aria-selected="true"], .tab:hover { transform: none; }
+  .points { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; gap: 28px; }
+  .flow::before, .flow::after { left: 14px; right: auto; top: 14px; bottom: 14px; width: 2px; height: auto; }
+  .flow::after { transform-origin: 50% 0; transform: scaleY(0); } .flow.in::after { transform: scaleY(1); }
+  .flow li { padding: 0 0 0 52px; }
+}
+@media (max-width: 560px) {
+  .tech-block, .flow-wrap { padding: 22px 14px; border-radius: 28px; }
+  .tech-block h2.title, .flow-wrap h2.title { font-size: clamp(30px, 9vw, 40px); }
+  .archmap { padding: 12px; }
+  .pane { padding: 20px 16px; min-height: 0; }
+  .pane h3 { font-size: 26px; }
+  .dg { padding: 10px; }
+  .frame .bar { font-size: 9.5px; padding: 0 8px; height: 22px; }
+  .pat-block .sub-title { font-size: 30px; }
+  .nav { padding-left: 16px; }
+  .brand { font-size: 17px; }
+  .nav .btn { display: none; }
+  .btn { height: 48px; padding: 0 20px; }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .acc-body, .acc-inner { transition: none !important; }
+  .pane.show * { animation: none !important; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .site .shot { clip-path: none !important; }
+  .split .w i { transform: none !important; }
+  .mark, .hero-grid { animation: none !important; }
+  .panel.preveal, .panel.preveal > *, .panel.preveal::before, .panel.preveal::after, .panel.preveal .foot .chip { opacity: 1 !important; translate: none !important; scale: 1 !important; rotate: none !important; }
+  .panel.preveal::after { opacity: .1 !important; }
+  .ln i, .fade-up, .pop, .reveal { opacity: 1 !important; transform: none !important; translate: none !important; filter: none !important; scale: 1 !important; }
+  .progress { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="2cStuTeam"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgn)"/><path d="M12 25a9 9 0 1 1 17.4 3.2C26.5 34.6 17.6 38.8 12 46.5h19" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 31.2a9.8 9.8 0 1 0 0 13.6" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><circle cx="53.5" cy="22" r="3" fill="#8FF0C4"/></svg><span data-team>2cStuTeam</span></a>
+  <nav class="links" id="navLinks" aria-label="Main">
+    <a href="#websites"><span class="vi">Website</span><span class="en">Websites</span></a>
+    <a href="#apps"><span class="vi">Ứng dụng</span><span class="en">Apps</span></a>
+    <a href="#skills"><span class="vi">Năng lực</span><span class="en">Services</span></a>
+    <a href="#architecture"><span class="vi">Kiến trúc</span><span class="en">Architecture</span></a>
+    <a href="#engage"><span class="vi">Hợp tác</span><span class="en">Engage</span></a>
+    <a class="menu-cta" href="#contact"><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+  </nav>
+  <div class="nav-end">
+    <div class="lang" role="group" aria-label="Language"><button data-l="vi" type="button">VI</button><button data-l="en" type="button">EN</button></div>
+    <a class="btn primary sm" href="#contact" data-magnet><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="top" role="main">
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="blob a"></div><div class="blob b"></div>
+  <div class="mark" aria-hidden="true"><span data-team>2cStuTeam</span></div>
+  <div class="orb o1"><i></i></div><div class="orb o2"><i></i></div><div class="orb o3"><i></i></div><div class="orb o4"><i></i></div><div class="orb o5"><i></i></div>
+  <div class="wrap hero-grid">
+    <div>
+      <h1 class="display">
+        <span class="vi"><span class="ln"><i style="--i:0">Website và app</i></span><span class="ln"><i style="--i:1"><span class="hl">đã lên sóng.</span></i></span></span>
+        <span class="en"><span class="ln"><i style="--i:0">Websites and apps</i></span><span class="ln"><i style="--i:1"><span class="hl">that are live.</span></i></span></span>
+      </h1>
+      <p class="sub fade-up" style="--d:.75s">
+        <span class="vi">Từ website doanh nghiệp đến app iOS và Android đã có trên App Store và Google Play.</span>
+        <span class="en">From business websites to iOS and Android apps live on the App Store and Google Play.</span>
+      </p>
+      <div class="cta fade-up" style="--d:.9s">
+        <a class="btn primary" href="#websites" data-magnet><span class="vi">Xem dự án</span><span class="en">View work</span><span class="arrow">&rarr;</span></a>
+        <a class="btn ghost" href="#contact" data-magnet><span class="vi">Liên hệ</span><span class="en">Contact</span></a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage" aria-label="Project previews">
+      <div class="frame f-mlab pop d2" style="--d:.5s"><div class="bar">mlabglobal.vn</div><img src="portfolio-assets/mlab-home.jpg" width="1440" height="900" alt="Mlab Global website"></div>
+      <div class="frame f-zoom pop d3" style="--d:.62s"><div class="bar">zoomevent.asia</div><img src="portfolio-assets/zoom-home.jpg" width="1440" height="900" alt="Zoom Event and Media website"></div>
+      <div class="frame f-main pop" style="--d:.74s"><div class="bar">activefox.vn</div><img src="portfolio-assets/activefox-hero.jpg" width="1440" height="900" alt="Active Fox website"></div>
+      <div class="frame f-kohaku pop d3" style="--d:.86s"><div class="bar">Kohaku Ramen &amp; Udon</div><img src="portfolio-assets/kohaku-home.jpg" width="1440" height="900" alt="Kohaku franchise landing page"></div>
+      <div class="frame f-ia pop d2" style="--d:.98s"><div class="bar">iaarena.fr</div><img src="portfolio-assets/ia-home.jpg" width="1440" height="900" alt="IA Arena web application"></div>
+      <div class="frame f-meta pop" style="--d:1.1s"><div class="bar">metaforma.io</div><img src="portfolio-assets/metaforma-home.jpg" width="1440" height="650" alt="Metaforma homepage"></div>
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
+<div class="page-bg" aria-hidden="true"><i class="pb a"></i><i class="pb b"></i><i class="pb c"></i><div class="pgrid"></div><div class="pgrid hl"></div><div class="spot"></div></div>
+<!-- ================= TECH MARQUEE ================= -->
+<div class="tech" aria-label="Technologies">
+  <div class="tech-track" id="techTrack">
+    <img src="https://cdn.simpleicons.org/react/111111" alt="React" height="30">
+    <img src="https://cdn.simpleicons.org/typescript/111111" alt="TypeScript" height="30">
+    <img src="https://cdn.simpleicons.org/nodedotjs/111111" alt="Node.js" height="30">
+    <img src="https://cdn.simpleicons.org/postgresql/111111" alt="PostgreSQL" height="30">
+    <img src="https://cdn.simpleicons.org/expo/111111" alt="Expo" height="30">
+    <img src="https://cdn.simpleicons.org/vite/111111" alt="Vite" height="30">
+    <img src="https://cdn.simpleicons.org/fastapi/111111" alt="FastAPI" height="30">
+    <img src="https://cdn.simpleicons.org/firebase/111111" alt="Firebase" height="30">
+    <img src="https://cdn.simpleicons.org/stripe/111111" alt="Stripe" height="30">
+    <img src="https://cdn.simpleicons.org/docker/111111" alt="Docker" height="30">
+    <img src="https://cdn.simpleicons.org/redux/111111" alt="Redux" height="30">
+    <img src="https://cdn.simpleicons.org/swift/111111" alt="Swift" height="30">
+    <img src="https://cdn.simpleicons.org/kotlin/111111" alt="Kotlin" height="30">
+    <img src="https://cdn.simpleicons.org/supabase/111111" alt="Supabase" height="30">
+    <img src="https://cdn.simpleicons.org/sentry/111111" alt="Sentry" height="30">
+    <img src="https://cdn.simpleicons.org/figma/111111" alt="Figma" height="30">
+  </div>
+</div>
+
+<!-- ================= WEBSITES ================= -->
+<section class="pad" id="websites">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">Website đang chạy thật.</span><span class="en">Websites that are live.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Tám website và web app cho tổ hợp tập luyện, sự kiện, agency, thương hiệu nhượng quyền, nền tảng AI và quản lý wellness.</span><span class="en">Eight websites and web apps for fitness, events, an agency, a franchise brand, AI platforms and wellness management.</span></p>
+
+    <div class="bento">
+      <article class="site s1 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="portfolio-assets/metaforma-sq.jpg" width="1000" height="1100" alt="Metaforma homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Metaforma</h3>
+          <p><span class="vi">Nền tảng AI dựng sẵn cả doanh nghiệp online trong vài phút: website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch hẹn. Giao diện tiếng Pháp.</span><span class="en">An AI platform that builds a whole online business in minutes: website, sales funnel, emails, webinars, community and appointment booking. French interface.</span></p>
+          <div class="row"><div class="chips"><span class="chip">AI</span><span class="chip">SaaS</span><span class="chip">React</span><span class="chip">Nx</span></div><a class="more stretch" href="https://metaforma.io" target="_blank" rel="noopener">metaforma.io <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s2 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="portfolio-assets/ia-home.jpg" width="1440" height="900" alt="IA Arena web application" loading="lazy"></div>
+        <div class="body">
+          <h3>IA Arena</h3>
+          <p><span class="vi">Nền tảng web kết nối cá nhân, chuyên gia và doanh nghiệp quanh AI: dự án, tin tức, mentor và việc làm. Giao diện tiếng Pháp.</span><span class="en">A web platform connecting individuals, experts and companies around AI: projects, news, mentors and jobs. French interface.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Web app</span><span class="chip">React</span></div><a class="more stretch" href="https://iaarena.fr" target="_blank" rel="noopener">iaarena.fr <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s3 reveal" data-tilt style="--i:2">
+        <div class="shot"><img src="portfolio-assets/kohaku-home.jpg" width="1440" height="900" alt="Kohaku Ramen and Udon franchise landing page" loading="lazy"></div>
+        <div class="body">
+          <h3>Kohaku Ramen &amp; Udon</h3>
+          <p><span class="vi">Landing page nhượng quyền chuỗi ramen và udon: mô hình kinh doanh, thực đơn, quyền lợi, quy trình hợp tác và form đăng ký tư vấn.</span><span class="en">A franchise landing page for a ramen and udon chain: business model, menu, partner benefits, process and a consultation form.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Landing page</span><span class="chip"><span class="vi">Nhượng quyền</span><span class="en">Franchise</span></span></div><a class="more stretch" href="https://kohaku-nhuongquyen.pages.dev/" target="_blank" rel="noopener">kohaku-nhuongquyen.pages.dev <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s4 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="portfolio-assets/activefox-hero.jpg" width="1440" height="900" alt="Active Fox homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Active Fox</h3>
+          <p><span class="vi">Website tổ hợp tập luyện và phục hồi tại TP.HCM: dịch vụ, lịch tập, huấn luyện viên, blog và đăng ký tập thử.</span><span class="en">Website for a training and recovery complex in Ho Chi Minh City: services, class schedule, coaches, blog and a free trial sign-up.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Fitness</span><span class="chip"><span class="vi">Đa trang</span><span class="en">Multi-page</span></span></div><a class="more stretch" href="https://activefox.vn" target="_blank" rel="noopener">activefox.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s5 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="portfolio-assets/pace-home.jpg" width="1440" height="900" alt="Pace Training platform website" loading="lazy"></div>
+        <div class="body">
+          <h3>Pace</h3>
+          <p><span class="vi">Nền tảng tất cả trong một cho doanh nghiệp wellness: quản lý khách hàng, vận hành, marketing, đặt lịch và huấn luyện. Có bản tiếng Anh và tiếng Việt.</span><span class="en">An all-in-one platform for wellness businesses: clients, operations, marketing, bookings and coaching, from a single studio to many branches. English and Vietnamese.</span></p>
+          <div class="row"><div class="chips"><span class="chip">SaaS</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://pace.training" target="_blank" rel="noopener">pace.training <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s6 reveal" data-tilt style="--i:2">
+        <div class="shot"><img src="portfolio-assets/roar-home.jpg" width="1440" height="900" alt="Roar Gym CRM sign-in page" loading="lazy"></div>
+        <div class="body">
+          <h3>Roar Gym</h3>
+          <p><span class="vi">Web CRM vận hành phòng gym: lớp tập, huấn luyện, gói hội viên và check-in, đăng nhập bằng mã nhân viên. Bản demo.</span><span class="en">A web CRM for running a gym: classes, coaching, memberships and check-ins, with staff ID sign-in. Demo version.</span></p>
+          <div class="row"><div class="chips"><span class="chip">Web CRM</span><span class="chip">Demo</span></div><a class="more stretch" href="https://roar-gym-demo.web.app" target="_blank" rel="noopener">roar-gym-demo.web.app <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s7 reveal" data-tilt style="--i:0">
+        <div class="shot"><img src="portfolio-assets/zoom-home.jpg" width="1440" height="900" alt="Zoom Event and Media homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Zoom Event &amp; Media</h3>
+          <p><span class="vi">Website nhà tổ chức sự kiện, concert và phim trường, có bộ lọc dự án, trang chi tiết và bản VN/EN.</span><span class="en">Website for an event, concert and studio company, with project filters, detail pages and a VN/EN switch.</span></p>
+          <p class="works"><span class="vi">Dự án tiêu biểu: MALTO ShakeFest 2025, Lễ hội Tinh hoa Tây Bắc 2025, NEWING x VPBank SME Forum 2026.</span><span class="en">Featured projects: MALTO ShakeFest 2025, Tinh hoa Tay Bac Festival 2025, NEWING x VPBank SME Forum 2026.</span> <a href="https://zoomevent.asia/du-an.html" target="_blank" rel="noopener"><span class="vi">Tất cả dự án</span><span class="en">All projects</span></a></p>
+          <div class="row"><div class="chips"><span class="chip">Event</span><span class="chip"><span class="vi">Song ngữ</span><span class="en">Bilingual</span></span></div><a class="more stretch" href="https://zoomevent.asia" target="_blank" rel="noopener">zoomevent.asia <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+      <article class="site s8 reveal" data-tilt style="--i:1">
+        <div class="shot"><img src="portfolio-assets/mlab-home.jpg" width="1440" height="900" alt="Mlab Global homepage" loading="lazy"></div>
+        <div class="body">
+          <h3>Mlab Global</h3>
+          <p><span class="vi">Website agency marketing cho Startup và SME: dịch vụ, dự án, TVC và form nhận tư vấn.</span><span class="en">Website for a marketing agency serving startups and SMEs: services, projects, TVCs and a consultation form.</span></p>
+          <p class="works"><span class="vi">Dự án tiêu biểu: KIN Omakase, SME Forum 2026, Khô Bia Bờ Kè, Luna Jewelry, Skyzone Rooftop Dining.</span><span class="en">Featured projects: KIN Omakase, SME Forum 2026, Kho Bia Bo Ke, Luna Jewelry, Skyzone Rooftop Dining.</span> <a href="https://www.mlabglobal.vn/du-an.html" target="_blank" rel="noopener"><span class="vi">Tất cả dự án</span><span class="en">All projects</span></a></p>
+          <div class="row"><div class="chips"><span class="chip">Agency</span><span class="chip">Motion</span></div><a class="more stretch" href="https://www.mlabglobal.vn" target="_blank" rel="noopener">mlabglobal.vn <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </article>
+    </div>
+    <div class="nda reveal" style="--i:0">
+      <div class="ic"><i class="ph ph-lock-key"></i></div>
+      <div><b><span class="vi">Và nhiều website, web app khác</span><span class="en">And many more websites and web apps</span></b>
+      <p><span class="vi">Vì lý do bảo mật thông tin khách hàng, chúng tôi không hiển thị các dự án này tại đây.</span><span class="en">To protect our clients' confidential information, these projects are not shown here.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPS (grid) ================= -->
+<section class="pan" id="apps">
+  <div class="wrap">
+    <div class="pan-head">
+      <h2 class="title split"><span class="vi">Ứng dụng di động và web app.</span><span class="en">Mobile apps and web apps.</span></h2>
+      <p class="lead reveal" style="--i:1"><span class="vi">Bảy sản phẩm trên iOS, Android và web, xem hết trong một màn hình.</span><span class="en">Seven products on iOS, Android and the web, all in one view.</span></p>
+    </div>
+    <div class="apps-grid" id="appsGrid">
+      <article class="panel preveal" data-tilt style="--c:#ff6129;--icon:url(portfolio-assets/icons/activefox.png);--i:0">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/activefox.png" width="108" height="108" alt="ActiveFox app icon"><div class="platform">iOS, Android, Web CRM</div></div>
+        <h3>ActiveFox</h3>
+        <p class="desc"><span class="vi">Ứng dụng đặt lịch tập và huấn luyện cho phòng gym, cùng web CRM cho lễ tân, sales, huấn luyện viên và API phía sau.</span><span class="en">A gym booking and coaching app, with a web CRM for reception, sales and coaches, and the API behind both.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/vn/app/id6793231893" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=app.active.fox" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel preveal" data-tilt style="--c:#aa03ce;--icon:url(portfolio-assets/icons/iaarena.png);--i:1">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/iaarena.png" width="108" height="108" alt="IA Arena app icon"><div class="platform">iOS, Android, Web</div></div>
+        <h3>IA Arena</h3>
+        <p class="desc"><span class="vi">Ứng dụng mobile và web kết nối cá nhân, chuyên gia và doanh nghiệp quanh AI: dự án, mentor, lịch hẹn, trò chuyện và thanh toán.</span><span class="en">Mobile and web apps connecting individuals, experts and companies around AI: projects, mentors, calendar, chat and payments.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Stripe</span><span class="chip">Pusher</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://iaarena.fr" target="_blank" rel="noopener"><i class="ph-fill ph-arrow-up-right"></i>iaarena.fr</a></div></div>
+      </article>
+
+      <article class="panel preveal" data-tilt style="--c:#dd5601;--icon:url(portfolio-assets/icons/pace.png);--i:2">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/pace.png" width="108" height="108" alt="Pace Training app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Pace Training</h3>
+        <p class="desc"><span class="vi">Ứng dụng huấn luyện thể hình: chương trình tập, theo dõi buổi tập và chạy bộ, chế độ huấn luyện viên và thử thách cộng đồng.</span><span class="en">A fitness coaching app: training programs, workout and run tracking, a coach mode and community challenges.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">FastAPI</span><span class="chip">Supabase</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/app/id6753975461" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=app.pace.training" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel preveal" data-tilt style="--c:#43aef8;--icon:url(portfolio-assets/icons/visto.png);--i:3">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/visto.png" width="108" height="108" alt="Visto app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Visto</h3>
+        <p class="desc"><span class="vi">Ứng dụng mạng xã hội theo vị trí: bảng tin, story, album, trò chuyện và video ngắn. Giao diện tiếng Anh và tiếng Pháp.</span><span class="en">A location-based social app: feed, stories, albums, chat and short videos. English and French interface.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Pusher</span><span class="chip">Firebase</span><span class="chip">FFmpeg</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/fr/app/visto/id6762424061" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.visto.fr" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel preveal" data-tilt style="--c:#b5d07f;--icon:url(portfolio-assets/icons/filgood.png);--i:0">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/filgood.png" width="108" height="108" alt="Filgood app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Filgood</h3>
+        <p class="desc"><span class="vi">Chợ mua bán len sợi bằng tiếng Anh và tiếng Pháp: đăng tin, đơn hàng, thanh toán Stripe và trò chuyện thời gian thực.</span><span class="en">A marketplace for buying and selling yarn in English and French: listings, orders, Stripe payments and realtime chat.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Stripe</span><span class="chip">Pusher</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/fr/app/filgood/id6763187623" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.filgood" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel preveal" data-tilt style="--c:#f06e41;--icon:url(portfolio-assets/icons/mobileland.png);--i:1">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/mobileland.png" width="108" height="108" alt="Mobile Land app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Mobile Land</h3>
+        <p class="desc"><span class="vi">Ứng dụng bản đồ quy hoạch và bất động sản Việt Nam: lớp quy hoạch, giá đất, đăng tin và video.</span><span class="en">A land planning and real estate map app for Vietnam: planning layers, land prices, listings and video.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">Mapbox</span><span class="chip">MobX</span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/app/id6743050577" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.mobile_land" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+
+      <article class="panel preveal" data-tilt style="--c:#2f78ee;--icon:url(portfolio-assets/icons/biver.png);--i:2">
+        <div class="p-top"><img class="app-icon" src="portfolio-assets/icons/biver.png" width="108" height="108" alt="Biver app icon"><div class="platform">iOS, Android</div></div>
+        <h3>Biver</h3>
+        <p class="desc"><span class="vi">Ứng dụng gọi thợ sửa chữa nhà: khách đăng việc, thợ nhận việc, trò chuyện trực tiếp và nạp tiền vào ví qua MoMo.</span><span class="en">A home repair app: customers post jobs, repairers accept them, chat directly and top up a wallet through MoMo.</span></p>
+        <div class="foot"><div class="chips"><span class="chip">React Native</span><span class="chip">MoMo</span><span class="chip"><span class="vi">Chat</span><span class="en">Chat</span></span></div>
+          <div class="btns"><a class="btn ghost sm" href="https://apps.apple.com/vn/app/id6749237039" target="_blank" rel="noopener"><i class="ph-fill ph-apple-logo"></i>App Store</a><a class="btn ghost sm" href="https://play.google.com/store/apps/details?id=com.biver.client.app" target="_blank" rel="noopener"><i class="ph-fill ph-google-play-logo"></i>Google Play</a></div></div>
+      </article>
+    </div>
+    <div class="nda reveal" style="--i:0">
+      <div class="ic"><i class="ph ph-lock-key"></i></div>
+      <div><b><span class="vi">Và nhiều ứng dụng khác</span><span class="en">And many more apps</span></b>
+      <p><span class="vi">Vì lý do bảo mật thông tin khách hàng, chúng tôi không hiển thị các ứng dụng này tại đây.</span><span class="en">To protect our clients' confidential information, these apps are not shown here.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section class="pad" id="cases">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">Điểm nhấn kỹ thuật theo dự án.</span><span class="en">Technical highlights by project.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Tám dự án, tám bài toán khác nhau: vấn đề gặp phải, nguyên lý giải quyết và kết quả.</span><span class="en">Eight projects, eight different problems: the challenge, the principle behind the solution and the outcome.</span></p>
+    <div class="acc reveal" style="--i:1" id="cases-list">
+      <div class="acc-item open">
+        <button class="acc-head" type="button" aria-expanded="true"><img class="acc-ic" src="portfolio-assets/icons/activefox.png" width="60" height="60" alt=""><span class="acc-title"><b>ActiveFox</b><small><span class="vi">Đặt lịch tập, CRM và backend cho một phòng gym</span><span class="en">Booking, CRM and backend for a gym</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Hội viên cần tự đặt lớp và buổi 1:1. Lễ tân, sales và huấn luyện viên cần công cụ riêng. Sản phẩm phải sửa lỗi nhanh mà không chờ duyệt cửa hàng.</span><span class="en">Members need to book classes and 1:1 sessions themselves. Reception, sales and coaches need their own tools. The product has to ship fixes without waiting for store review.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">App React Native cho hội viên và huấn luyện viên, web CRM React cho vận hành, API Node.js với PostgreSQL. Lỗi JavaScript được vá qua mạng (OTA), chỉ bắt cập nhật cửa hàng khi bản mới đã có trên cửa hàng.</span><span class="en">A React Native app for members and coaches, a React web CRM for operations and a Node.js API on PostgreSQL. JavaScript fixes ship over the air (OTA), and a store update is forced only once the newer version is live in the store.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">PostgreSQL</span><span class="chip">OTA</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Hội viên đặt lịch và quản lý gói tập ngay trên app. Đội vận hành quản lý hợp đồng, voucher và báo cáo trong một CRM. Bản vá đến người dùng không phải qua duyệt cửa hàng.</span><span class="en">Members book and manage packages in the app. Operations handle contracts, vouchers and reports in one CRM. Fixes reach users without store review.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><img class="acc-ic" src="portfolio-assets/icons/iaarena.png" width="60" height="60" alt=""><span class="acc-title"><b>IA Arena</b><small><span class="vi">Nền tảng kết nối cá nhân, chuyên gia và doanh nghiệp quanh AI</span><span class="en">A platform connecting individuals, experts and companies around AI</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Ba nhóm người dùng cần gặp nhau trên một nền tảng: đăng dự án, nhận báo giá, hẹn lịch, trao đổi và thanh toán, trên cả mobile lẫn web, bằng tiếng Pháp.</span><span class="en">Three user groups need to meet on one platform: post projects, receive quotes, schedule, talk and pay, on both mobile and web, in French.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">Mobile React Native và web React có luồng nghiệp vụ thống nhất. Stripe Connect lo thanh toán cho chuyên gia, Pusher lo hội thoại theo từng dự án thời gian thực, lịch hẹn cho phép đề xuất khung giờ.</span><span class="en">React Native mobile and React web share one business flow. Stripe Connect handles expert payouts, Pusher powers realtime conversations per project, and the calendar lets people propose time slots.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">React</span><span class="chip">Stripe Connect</span><span class="chip">Pusher</span><span class="chip">i18next</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Người dùng đi hết một luồng liền mạch từ đăng dự án đến thanh toán, nhất quán giữa hai nền tảng và có thông báo đẩy khi có tin mới.</span><span class="en">Users follow one seamless flow from posting a project to payment, consistent across both platforms, with push notifications for new activity.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><img class="acc-ic" src="portfolio-assets/icons/visto.png" width="60" height="60" alt=""><span class="acc-title"><b>Visto</b><small><span class="vi">Mạng xã hội theo vị trí với camera, video ngắn và chat</span><span class="en">A location-based social app with camera, short video and chat</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Bảng tin mượt, camera và video ngắn rất nặng, chat thời gian thực, và phải chạy tốt trên nhiều dòng máy cả iOS lẫn Android.</span><span class="en">A smooth feed, heavy camera and short-video work, realtime chat, and solid performance across many iOS and Android devices.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">React Native với kiến trúc mới, module native Swift và Kotlin cho ảnh thu nhỏ thư viện và khung poster video, ghép clip bằng FFmpeg, chat qua Pusher, giao diện tiếng Anh và tiếng Pháp, theo dõi lỗi bằng Sentry.</span><span class="en">React Native on the New Architecture, native Swift and Kotlin modules for gallery thumbnails and video poster frames, clips joined with FFmpeg, chat over Pusher, English and French UI, and error tracking with Sentry.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">FFmpeg</span><span class="chip">Pusher</span><span class="chip">Sentry</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Luồng đăng bài và quay video mượt hơn nhờ xử lý ở tầng native. Ứng dụng có mặt trên App Store và Google Play.</span><span class="en">The publish and video flow is smoother thanks to native processing. The app is live on the App Store and Google Play.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><img class="acc-ic" src="portfolio-assets/icons/pace.png" width="60" height="60" alt=""><span class="acc-title"><b>Pace Training</b><small><span class="vi">Huấn luyện thể hình: một codebase cho hai vai trò, dữ liệu thời gian thực nhất quán</span><span class="en">Fitness coaching: one codebase for two roles, with consistent realtime data</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Một sản phẩm phục vụ hai vai trò (huấn luyện viên và khách), ba miền nghiệp vụ (chương trình tập, theo dõi, cộng đồng) và năm ngôn ngữ, trong khi dữ liệu thời gian thực không được phép sai lệch.</span><span class="en">One product serving two roles (coach and client), three domains (programs, tracking, community) and five languages, while realtime data must never drift.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">Hai chế độ huấn luyện viên và khách chạy trên cùng một ứng dụng. Chat đi qua WebSocket nhưng REST mới là nguồn sự thật: mỗi lần kết nối lại, ứng dụng đồng bộ lại thay vì tin vào luồng sự kiện. Bảng điều khiển video chỉ giữ một trình phát, truyền phát theo luồng và giới hạn bộ đệm để bộ nhớ có trần.</span><span class="en">Coach and client modes share one app. Chat rides on WebSocket but REST is the source of truth: after every reconnect the app resynchronises instead of trusting the event stream. The video dashboard keeps one player alive, streams, and caps its buffer so memory has a ceiling.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TanStack Query</span><span class="chip">Zustand</span><span class="chip">Supabase</span><span class="chip">FastAPI</span><span class="chip">Sentry</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Lỗi hết bộ nhớ ở bảng điều khiển video được loại bỏ ở gốc bằng ràng buộc tài nguyên. Chat nhất quán sau mỗi lần mất mạng, và một codebase phục vụ cả hai vai trò.</span><span class="en">Out-of-memory crashes on the video dashboard are removed at the root by a resource constraint. Chat stays consistent after every network drop, and one codebase serves both roles.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><img class="acc-ic" src="portfolio-assets/icons/filgood.png" width="60" height="60" alt=""><span class="acc-title"><b>Filgood</b><small><span class="vi">Chợ giao dịch len sợi: đơn hàng là một máy trạng thái, thanh toán và tranh chấp trong một vòng đời</span><span class="en">A yarn marketplace: orders as a state machine, with payments and disputes in one lifecycle</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Giao dịch giữa người lạ cần niềm tin. Tin đăng, đơn hàng, thanh toán, đánh giá và cả tranh chấp phải đi qua một vòng đời trạng thái nhất quán cho người mua lẫn người bán.</span><span class="en">Trade between strangers needs trust. Listings, orders, payments, reviews and even disputes must follow one consistent state lifecycle for buyer and seller alike.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">Đơn hàng được mô hình hóa như một máy trạng thái, có dòng thời gian và hành động riêng cho từng bên. Stripe xử lý thẻ, thanh toán sản phẩm và tin đăng trả phí, trạng thái onboarding của người bán được theo dõi thời gian thực. Chat và cập nhật đơn đi qua Pusher, thông báo đẩy qua Notifee, giao diện song ngữ Anh và Pháp.</span><span class="en">Orders are modelled as a state machine with a timeline and role-specific actions for each side. Stripe handles cards, product checkout and paid listings, and seller onboarding status is followed in realtime. Chat and order updates run through Pusher, push through Notifee, with an English and French interface.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">Stripe</span><span class="chip">Pusher</span><span class="chip">Notifee</span><span class="chip">FlashList</span><span class="chip">Reanimated</span><span class="chip">i18next</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Người mua và người bán nhìn thấy cùng một trạng thái đơn hàng. Lỗi thanh toán hiển thị đúng thông điệp của Stripe, và tranh chấp kèm ảnh bằng chứng nằm trong cùng luồng.</span><span class="en">Buyer and seller see the same order state. Payment errors surface Stripe's own message, and disputes with photo evidence live in the same flow.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><img class="acc-ic" src="portfolio-assets/icons/mobileland.png" width="60" height="60" alt=""><span class="acc-title"><b>Mobile Land</b><small><span class="vi">Bản đồ quy hoạch và bất động sản: mức chi tiết theo thu phóng, yêu cầu có thể hủy</span><span class="en">A planning and real estate map: level of detail by zoom, cancellable requests</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Dữ liệu quy hoạch và giá đất rất lớn, ranh giới hành chính đổi theo thời gian (trước và sau sáp nhập), và bản đồ phải mượt dù người dùng kéo và thu phóng liên tục.</span><span class="en">Planning and land price data is huge, administrative boundaries change over time (before and after mergers), and the map must stay smooth while users pan and zoom constantly.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">Lớp giá đất áp dụng mức chi tiết theo thu phóng: gom cụm theo tỉnh và phường khi nhìn xa, hiện từng điểm khi nhìn gần. Mỗi lần kéo hoặc thu phóng hủy yêu cầu trước bằng tín hiệu abort của Axios để tránh chạy đua dữ liệu cũ. Tin đăng có bản nháp tự lưu, tải ảnh và video có tiến trình, video dọc dùng phân trang theo con trỏ và tải trước.</span><span class="en">The land price layer applies level of detail by zoom: clusters by province and ward when zoomed out, single pins when zoomed in. Every pan or zoom cancels the previous request through an Axios abort signal to prevent stale-data races. Listings have auto-saved drafts and upload progress, and the vertical video feed uses cursor pagination with preloading.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">Mapbox</span><span class="chip">MobX</span><span class="chip">Axios</span><span class="chip">TypeScript</span><span class="chip">Azure Pipelines</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Bản đồ giữ nhịp phản hồi ổn định, dữ liệu của truy vấn cũ không còn ghi đè truy vấn mới, và việc phát hành build được tự động hóa qua pipeline.</span><span class="en">The map keeps a steady response rhythm, stale query results no longer overwrite newer ones, and build releases are automated through a pipeline.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><img class="acc-ic" src="portfolio-assets/icons/biver.png" width="60" height="60" alt=""><span class="acc-title"><b>Biver</b><small><span class="vi">Chợ hai phía cho dịch vụ sửa chữa: việc, trò chuyện và ví nạp qua MoMo</span><span class="en">A two-sided home repair marketplace: jobs, chat and a MoMo-funded wallet</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Một chợ hai phía: khách đăng việc, thợ nhận việc, hai bên cần trao đổi trực tiếp và một cơ chế thanh toán quen thuộc với người dùng Việt Nam.</span><span class="en">A two-sided marketplace: customers post jobs, repairers accept them, and both sides need direct communication and a payment method familiar to Vietnamese users.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">Luồng quản lý việc cho thợ gồm danh sách việc và nhận việc, chat giữa hai bên, và ví nội bộ nạp tiền từ MoMo với mệnh giá nhanh, kiểm tra giới hạn và bước xác nhận trước khi thanh toán. Mỗi bản build được gửi tới người kiểm thử trước khi lên cửa hàng.</span><span class="en">A job management flow for repairers (job list and acceptance), chat between both sides, and an internal wallet funded from MoMo with quick amounts, limit checks and a confirmation step before payment. Every build goes to testers before reaching the stores.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React Native</span><span class="chip">TypeScript</span><span class="chip">MoMo</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Khách và thợ gặp nhau, trao đổi và thanh toán trong cùng một ứng dụng. Ứng dụng khách có mặt trên App Store và Google Play.</span><span class="en">Customers and repairers meet, talk and pay inside one app. The customer app is live on the App Store and Google Play.</span></p></div>
+        </div></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-head" type="button" aria-expanded="false"><span class="acc-ic mono-ic" aria-hidden="true">M</span><span class="acc-title"><b>Metaforma</b><small><span class="vi">Nền tảng web nhiều module: micro-frontend, hợp đồng dữ liệu dùng chung</span><span class="en">A multi-module web platform: micro-frontends with a shared data contract</span></small></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+        <div class="acc-body"><div><div class="acc-inner"><div class="cs">
+          <div><h5><span class="vi">Bài toán</span><span class="en">The problem</span></h5><p><span class="vi">Doanh nghiệp nhỏ thường ghép nhiều công cụ rời rạc cho website, phễu bán hàng, email, webinar, cộng đồng và đặt lịch. Sản phẩm phải chia thành nhiều module độc lập mà vẫn là một trải nghiệm liền mạch.</span><span class="en">Small businesses often stitch together separate tools for a website, sales funnel, email, webinars, community and booking. The product has to split into independent modules yet feel like one seamless experience.</span></p></div>
+          <div><h5><span class="vi">Cách làm</span><span class="en">The approach</span></h5><p><span class="vi">Monorepo Nx với micro-frontend bằng Module Federation: mỗi module phát hành độc lập nhưng dùng chung thiết kế và hợp đồng dữ liệu. React và TypeScript, Zustand cho trạng thái, TanStack Query cho dữ liệu máy chủ. Chất lượng được giữ bằng lint, kiểm tra kiểu, git hook và cổng CI.</span><span class="en">An Nx monorepo with Module Federation micro-frontends: each module ships independently yet shares design and a data contract. React and TypeScript, Zustand for state, TanStack Query for server data. Quality is held by lint, type checks, git hooks and a CI gate.</span></p></div>
+          <div><h5><span class="vi">Công nghệ</span><span class="en">Stack</span></h5><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Nx</span><span class="chip">Module Federation</span><span class="chip">Zustand</span><span class="chip">TanStack Query</span></div></div>
+          <div><h5><span class="vi">Kết quả</span><span class="en">The outcome</span></h5><p><span class="vi">Các module phát triển và phát hành độc lập mà không phá vỡ nhau, và chuẩn chất lượng được thống nhất giữa nhiều người cùng làm.</span><span class="en">Modules develop and ship independently without breaking each other, and one quality standard holds across many contributors.</span></p></div>
+        </div></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CAPABILITIES ================= -->
+<section class="pad" id="skills">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">Từ giao diện đến cửa hàng ứng dụng.</span><span class="en">From interface to app store.</span></h2>
+    <div class="caps2">
+      <article class="cp c-a reveal" style="--i:0"><i class="ph ph-browser wm"></i><div class="ic"><i class="ph ph-browser"></i></div>
+        <h3><span class="vi">Website doanh nghiệp</span><span class="en">Business websites</span></h3>
+        <p><span class="vi">Giao diện responsive, nhiều ngôn ngữ, tải nhanh, có trang chi tiết, bộ lọc và CMS để đội nội dung tự cập nhật.</span><span class="en">Responsive, multilingual, fast pages with detail views, filters and a CMS so content teams update the site themselves.</span></p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">SEO</span></div></article>
+      <article class="cp c-b reveal" style="--i:1"><i class="ph ph-device-mobile wm"></i><div class="ic"><i class="ph ph-device-mobile"></i></div>
+        <h3><span class="vi">Ứng dụng iOS và Android</span><span class="en">iOS and Android apps</span></h3>
+        <p><span class="vi">Một codebase React Native, thêm module Swift và Kotlin khi cần, đưa lên App Store và Google Play.</span><span class="en">One React Native codebase, with Swift and Kotlin modules when needed, shipped to the App Store and Google Play.</span></p>
+        <div class="chips"><span class="chip">React Native</span><span class="chip">TypeScript</span><span class="chip">Expo</span></div></article>
+      <article class="cp c-c reveal" style="--i:0"><i class="ph ph-chart-line-up wm"></i><div class="ic"><i class="ph ph-chart-line-up"></i></div>
+        <h3><span class="vi">Web app và CRM</span><span class="en">Web apps and CRM</span></h3>
+        <p><span class="vi">Bảng điều khiển cho vận hành: hợp đồng, voucher, báo cáo doanh thu và lịch làm việc.</span><span class="en">Operations dashboards: contracts, vouchers, revenue reports and schedules.</span></p>
+        <div class="chips"><span class="chip">React</span><span class="chip">TanStack Query</span><span class="chip">Vite</span></div></article>
+      <article class="cp c-d reveal" style="--i:1"><i class="ph ph-rocket-launch wm"></i><div class="ic"><i class="ph ph-rocket-launch"></i></div>
+        <h3><span class="vi">Backend và phát hành</span><span class="en">Backend and release</span></h3>
+        <p><span class="vi">API, cơ sở dữ liệu, thông báo đẩy, cập nhật qua mạng (OTA) và build lên cửa hàng ứng dụng.</span><span class="en">APIs, databases, push notifications, over-the-air updates and store builds.</span></p>
+        <div class="chips"><span class="chip">NestJS</span><span class="chip">Node.js</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span></div></article>
+    </div>
+
+    <div class="tech-block" id="architecture">
+      <h2 class="title split"><span class="vi">Kiến trúc cho hệ thống chạy thật.</span><span class="en">Architecture for systems that run for real.</span></h2>
+      <p class="lead reveal" style="--i:1"><span class="vi">Cách chúng tôi dựng website có CMS và API: tách lớp rõ ràng, quy tắc kiến trúc được kiểm tra tự động, bảo mật và hiệu năng được tính từ đầu thay vì vá về sau.</span><span class="en">How we build websites with a CMS and an API: clear layers, architecture rules enforced automatically, with security and performance designed in from the start rather than patched in later.</span></p>
+      <div class="archmap reveal" style="--i:1" role="img" aria-label="System architecture">
+        <div class="am-row">
+          <div class="am-node"><i class="ph ph-globe-hemisphere-west"></i><b><span class="vi">Trình duyệt</span><span class="en">Browser</span></b><small><span class="vi">Khách và nhân viên</span><span class="en">Visitors and staff</span></small></div>
+          <span class="am-link" aria-hidden="true"></span>
+          <div class="am-node"><i class="ph ph-shield-check"></i><b>Edge: Caddy</b><small><span class="vi">HTTPS, HSTS, nén, giới hạn kích thước</span><span class="en">HTTPS, HSTS, compression, size limits</span></small></div>
+          <span class="am-link" aria-hidden="true"></span>
+          <div class="am-col">
+            <div class="am-node hi"><i class="ph ph-browser"></i><b>Web: Next.js</b><small><span class="vi">Server Components, ISR, song ngữ</span><span class="en">Server Components, ISR, i18n</span></small></div>
+            <div class="am-node hi"><i class="ph ph-cpu"></i><b>API: NestJS</b><small><span class="vi">Hexagonal: adapter, use case, domain</span><span class="en">Hexagonal: adapter, use case, domain</span></small></div>
+          </div>
+          <span class="am-link" aria-hidden="true"></span>
+          <div class="am-node"><i class="ph ph-database"></i><b>PostgreSQL</b><small><span class="vi">Drizzle, migration, sao lưu</span><span class="en">Drizzle, migrations, backups</span></small></div>
+        </div>
+        <div class="am-bar"><i class="ph ph-link-simple"></i><b>Contracts (zod)</b><span><span class="vi">Một nguồn sự thật cho kiểu dữ liệu và validation, dùng chung giữa web và API</span><span class="en">One source of truth for types and validation, shared by web and API</span></span></div>
+        <div class="am-rail">
+          <span><i class="ph ph-lock-key"></i><span class="vi">Bảo mật nhiều lớp</span><span class="en">Layered security</span></span>
+          <span><i class="ph ph-pulse"></i><span class="vi">Log có request-id, health check</span><span class="en">Request-id logs, health checks</span></span>
+          <span><i class="ph ph-flask"></i><span class="vi">Test đơn vị, tích hợp, end-to-end</span><span class="en">Unit, integration, end-to-end tests</span></span>
+          <span><i class="ph ph-rocket-launch"></i><span class="vi">Docker, script deploy, CI</span><span class="en">Docker, deploy scripts, CI</span></span>
+        </div>
+      </div>
+      <div class="stack reveal" style="--i:1">
+        <div class="tabs" role="tablist" aria-orientation="vertical" id="techTabs">
+        <button class="tab" role="tab" id="tab-web" aria-selected="true" aria-controls="pane-web" tabindex="0"><i class="ph ph-browser"></i><span><b>Web</b><small>Next.js, dựng tĩnh, ít JavaScript</small></span></button>
+        <button class="tab" role="tab" id="tab-api" aria-selected="false" aria-controls="pane-api" tabindex="-1"><i class="ph ph-cpu"></i><span><b>API</b><small>NestJS, kiến trúc hexagonal</small></span></button>
+        <button class="tab" role="tab" id="tab-data" aria-selected="false" aria-controls="pane-data" tabindex="-1"><i class="ph ph-database"></i><span><b>Dữ liệu</b><small>PostgreSQL, Drizzle</small></span></button>
+        <button class="tab" role="tab" id="tab-sec" aria-selected="false" aria-controls="pane-sec" tabindex="-1"><i class="ph ph-shield-check"></i><span><b>Bảo mật</b><small>Phòng thủ nhiều lớp</small></span></button>
+        <button class="tab" role="tab" id="tab-infra" aria-selected="false" aria-controls="pane-infra" tabindex="-1"><i class="ph ph-hard-drives"></i><span><b>Hạ tầng</b><small>Docker, Caddy, script</small></span></button>
+        <button class="tab" role="tab" id="tab-qa" aria-selected="false" aria-controls="pane-qa" tabindex="-1"><i class="ph ph-seal-check"></i><span><b>Chất lượng</b><small>Kiểm thử tự động</small></span></button>
+        </div>
+        <div class="panes" id="techPanes">
+        <div class="pane show" role="tabpanel" id="pane-web" aria-labelledby="tab-web">
+          <h3><span class="vi">Web nhanh, dễ tìm thấy, ít JavaScript</span><span class="en">Fast, discoverable web with little JavaScript</span></h3>
+          <p class="lede"><span class="vi">Trang công khai được dựng sẵn và tự làm mới định kỳ (ISR), nên phục vụ nhanh và gần như không tốn CPU khi lượng truy cập tăng đột biến. Phần tương tác chỉ tải khi cần, giữ JavaScript phía trình duyệt ở mức tối thiểu.</span><span class="en">Public pages are prebuilt and refreshed on a schedule (ISR), so they serve fast and cost almost no CPU during traffic spikes. Interactive parts load only when needed, keeping browser JavaScript to a minimum.</span></p>
+          <div class="logos"><span class="logo"><img src="https://cdn.simpleicons.org/nextdotjs/111111" alt="" width="22" height="22" loading="lazy">Next.js</span><span class="logo"><img src="https://cdn.simpleicons.org/react/111111" alt="" width="22" height="22" loading="lazy">React</span><span class="logo"><img src="https://cdn.simpleicons.org/typescript/111111" alt="" width="22" height="22" loading="lazy">TypeScript</span><span class="logo"><img src="https://cdn.simpleicons.org/tailwindcss/111111" alt="" width="22" height="22" loading="lazy">Tailwind CSS</span></div>
+          <div class="prs"><div class="pr"><b><span class="vi">Server-first</span><span class="en">Server-first</span></b><p><span class="vi">Mặc định là Server Component. Chỉ thêm "use client" cho phần thật sự cần tương tác, như form hay menu di động.</span><span class="en">Server Components by default. "use client" is added only where interaction really needs it, such as forms or the mobile menu.</span></p></div><div class="pr"><b><span class="vi">Ba lớp, phụ thuộc một chiều</span><span class="en">Three layers, one-way dependencies</span></b><p><span class="vi">app đi tới features, features đi tới shared. Tính năng không import lẫn nhau, và luật này được kiểm tra tự động.</span><span class="en">app depends on features, features on shared. Features never import each other, and the rule is checked automatically.</span></p></div><div class="pr"><b><span class="vi">Kiểm tra dữ liệu hai đầu</span><span class="en">Validate at both ends</span></b><p><span class="vi">Phản hồi từ API được kiểm tra lại bằng đúng schema dùng để tạo ra nó, nên lệch hợp đồng bị phát hiện ngay.</span><span class="en">API responses are re-validated with the very schema that produced them, so contract drift is caught immediately.</span></p></div><div class="pr"><b><span class="vi">Ngân sách hiệu năng</span><span class="en">Performance budget</span></b><p><span class="vi">Mục tiêu trên mobile 4G: LCP dưới 2,5 giây, CLS dưới 0,1, JavaScript dưới 100 KB nén.</span><span class="en">Targets on mobile 4G: LCP under 2.5 s, CLS under 0.1, under 100 KB of compressed JavaScript.</span></p></div></div>
+          <ul class="points"><li><span class="vi">Song ngữ Việt và Anh bằng next-intl, có hreflang và sitemap</span><span class="en">Bilingual Vietnamese and English with next-intl, hreflang and sitemap</span></li><li><span class="vi">SEO on-page: meta, dữ liệu có cấu trúc (schema.org)</span><span class="en">On-page SEO: meta tags and structured data (schema.org)</span></li><li><span class="vi">Ảnh qua next/image đúng kích thước, font tải không chặn render</span><span class="en">Images sized by next/image, fonts that never block rendering</span></li><li><span class="vi">CMS lưu xong, khách thấy sau tối đa khoảng một phút, không cần build lại</span><span class="en">After a CMS save, visitors see it within about a minute, no rebuild needed</span></li></ul>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-api" aria-labelledby="tab-api" hidden>
+          <h3><span class="vi">Backend tách bạch, luật kiến trúc là mã</span><span class="en">A clean backend where architecture rules are code</span></h3>
+          <p class="lede"><span class="vi">Nghiệp vụ nằm ở lõi và không biết gì về framework hay cơ sở dữ liệu. Controller và repository chỉ là bộ chuyển đổi cắm vào các cổng (ports and adapters), nên đổi hạ tầng hoặc thêm tính năng không phải viết lại nghiệp vụ.</span><span class="en">Business rules sit at the core and know nothing about the framework or the database. Controllers and repositories are only adapters plugged into ports, so changing infrastructure or adding features never rewrites the business logic.</span></p>
+          <div class="logos"><span class="logo"><img src="https://cdn.simpleicons.org/nestjs/111111" alt="" width="22" height="22" loading="lazy">NestJS</span><span class="logo"><img src="https://cdn.simpleicons.org/nodedotjs/111111" alt="" width="22" height="22" loading="lazy">Node.js</span><span class="logo"><img src="https://cdn.simpleicons.org/zod/111111" alt="" width="22" height="22" loading="lazy">Zod</span><span class="logo"><img src="https://cdn.simpleicons.org/typescript/111111" alt="" width="22" height="22" loading="lazy">TypeScript</span></div>
+          <div class="prs"><div class="pr"><b><span class="vi">Phụ thuộc đi vào trong</span><span class="en">Dependencies point inward</span></b><p><span class="vi">Domain không import gì ngoài kernel. Application chỉ biết domain và các cổng. Hạ tầng cắm vào từ bên ngoài.</span><span class="en">Domain imports nothing but the kernel. Application knows only the domain and its ports. Infrastructure plugs in from outside.</span></p></div><div class="pr"><b><span class="vi">Luật là mã, không phải lời nhắc</span><span class="en">Rules are code, not reminders</span></b><p><span class="vi">dependency-cruiser kiểm tra vòng phụ thuộc và import sai lớp trong CI, nên kiến trúc không mục nát theo thời gian.</span><span class="en">dependency-cruiser checks cycles and wrong-layer imports in CI, so the architecture does not rot over time.</span></p></div><div class="pr"><b><span class="vi">Hợp đồng trước</span><span class="en">Contract first</span></b><p><span class="vi">Schema zod trong gói contracts dùng chung cho web và API: một nguồn sự thật cho kiểu dữ liệu và validation.</span><span class="en">Zod schemas in a shared contracts package serve both web and API: one source of truth for types and validation.</span></p></div><div class="pr"><b><span class="vi">Lỗi có chuẩn, truy vết được</span><span class="en">Standard, traceable errors</span></b><p><span class="vi">Lỗi trả theo RFC 9457 (problem details). Mỗi request có mã x-request-id để lần theo log.</span><span class="en">Errors follow RFC 9457 (problem details). Every request carries an x-request-id to trace through logs.</span></p></div></div>
+          <ul class="points"><li><span class="vi">Phân quyền theo vai trò (RBAC), quyền tối thiểu, từ chối mặc định</span><span class="en">Role-based access control, least privilege, deny by default</span></li><li><span class="vi">CMS cho đội nội dung tự cập nhật thực đơn, banner, thông tin cửa hàng</span><span class="en">A CMS for content teams to update menus, banners and store details</span></li><li><span class="vi">Danh sách có tìm kiếm, lọc, sắp xếp, phân trang ở server và nằm trong URL</span><span class="en">Lists with server-side search, filters, sorting and pagination kept in the URL</span></li><li><span class="vi">OpenAPI chỉ bật ngoài môi trường production</span><span class="en">OpenAPI enabled outside production only</span></li></ul>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-data" aria-labelledby="tab-data" hidden>
+          <h3><span class="vi">Dữ liệu bền, ràng buộc hai lớp</span><span class="en">Durable data with two layers of constraints</span></h3>
+          <p class="lede"><span class="vi">PostgreSQL là nguồn sự thật duy nhất. Ràng buộc được đặt ở hai nơi, schema zod trong ứng dụng và CHECK trong cơ sở dữ liệu, để dữ liệu sai vẫn bị chặn ngay cả khi một lớp bị bỏ sót.</span><span class="en">PostgreSQL is the single source of truth. Constraints live in two places, zod schemas in the application and CHECK constraints in the database, so bad data is still stopped even if one layer is missed.</span></p>
+          <div class="logos"><span class="logo"><img src="https://cdn.simpleicons.org/postgresql/111111" alt="" width="22" height="22" loading="lazy">PostgreSQL</span><span class="logo"><img src="https://cdn.simpleicons.org/drizzle/111111" alt="" width="22" height="22" loading="lazy">Drizzle ORM</span><span class="logo"><img src="https://cdn.simpleicons.org/docker/111111" alt="" width="22" height="22" loading="lazy">Docker</span></div>
+          <div class="prs"><div class="pr"><b><span class="vi">Phòng thủ hai lớp</span><span class="en">Defence in two layers</span></b><p><span class="vi">Quy tắc ở ứng dụng và ở database phải khớp nhau, và test tích hợp so kết quả của hai bên.</span><span class="en">Rules in the application and in the database must agree, and integration tests compare both.</span></p></div><div class="pr"><b><span class="vi">Truy vấn có chủ đích</span><span class="en">Deliberate queries</span></b><p><span class="vi">Truy vấn tham số hóa qua Drizzle, chỉ chọn cột cần thiết, đặt index theo truy vấn thật chứ không đoán.</span><span class="en">Parameterised queries through Drizzle, only the needed columns, and indexes based on real queries rather than guesses.</span></p></div><div class="pr"><b><span class="vi">Tài nguyên có trần</span><span class="en">Bounded resources</span></b><p><span class="vi">Pool kết nối nhỏ, số kết nối tối đa thấp, giao dịch treo tự bị cắt sau 30 giây.</span><span class="en">A small connection pool, a low connection cap, and hanging transactions cut automatically after 30 seconds.</span></p></div><div class="pr"><b><span class="vi">Sao lưu phải khôi phục được</span><span class="en">Backups must restore</span></b><p><span class="vi">pg_dump hằng ngày đưa ra nơi khác máy chủ, và việc khôi phục được thử định kỳ chứ không chỉ tin vào file sao lưu.</span><span class="en">Daily pg_dump to a location off the server, with restores rehearsed regularly instead of trusting the backup file.</span></p></div></div>
+          <ul class="points"><li><span class="vi">Migration có phiên bản, thay đổi schema an toàn và lặp lại được</span><span class="en">Versioned migrations for safe, repeatable schema changes</span></li><li><span class="vi">Tìm kiếm tiếng Việt không phân biệt dấu (unaccent)</span><span class="en">Vietnamese-aware search that ignores diacritics (unaccent)</span></li><li><span class="vi">Mật khẩu scram-sha-256, cổng database không mở ra ngoài</span><span class="en">scram-sha-256 passwords, database port never exposed</span></li><li><span class="vi">Ảnh tải lên được đổi sang WebP ở máy chủ, có giới hạn chạy đồng thời</span><span class="en">Uploaded images converted to WebP server-side, with a concurrency limit</span></li></ul>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-sec" aria-labelledby="tab-sec" hidden>
+          <h3><span class="vi">Phòng thủ nhiều lớp, nói thẳng giới hạn</span><span class="en">Defence in depth, honest about limits</span></h3>
+          <p class="lede"><span class="vi">Mỗi lớp chặn một loại tấn công cụ thể, và lớp sau vẫn đứng vững khi lớp trước bị vượt qua. Chúng tôi cũng nói thẳng giới hạn: tấn công DDoS thể tích cần dịch vụ lọc phía trước như Cloudflare, không thể chống bằng một máy chủ đơn lẻ.</span><span class="en">Each layer stops a specific class of attack, and later layers still hold when earlier ones are bypassed. We are also honest about limits: volumetric DDoS needs a filtering service in front such as Cloudflare, which a single server cannot withstand.</span></p>
+          <div class="logos"><span class="logo"><img src="https://cdn.simpleicons.org/caddy/111111" alt="" width="22" height="22" loading="lazy">Caddy</span><span class="logo"><img src="https://cdn.simpleicons.org/cloudflare/111111" alt="" width="22" height="22" loading="lazy">Cloudflare</span><span class="logo"><img src="https://cdn.simpleicons.org/docker/111111" alt="" width="22" height="22" loading="lazy">Docker</span><span class="logo"><img src="https://cdn.simpleicons.org/linux/111111" alt="" width="22" height="22" loading="lazy">Linux</span></div>
+          <div class="prs"><div class="pr"><b><span class="vi">Từ chối mặc định</span><span class="en">Deny by default</span></b><p><span class="vi">Mọi route đều đòi quyền. Quyền đặt ở cấp class nên route thêm sau cũng tự phải khai báo quyền.</span><span class="en">Every route requires a permission. Permissions are set at class level, so routes added later must declare theirs too.</span></p></div><div class="pr"><b><span class="vi">Quyền tối thiểu</span><span class="en">Least privilege</span></b><p><span class="vi">Ba vai trò admin, editor, host. Mỗi vai chỉ thấy dữ liệu cần dùng: editor sửa nội dung nhưng không xem thông tin khách, host ngược lại.</span><span class="en">Three roles: admin, editor, host. Each sees only what it needs: editors change content but cannot read customer data, hosts the opposite.</span></p></div><div class="pr"><b><span class="vi">Giới hạn mọi thứ</span><span class="en">Limit everything</span></b><p><span class="vi">Kích thước body, thời gian xử lý, tần suất theo IP khách, số phép băm mật khẩu chạy cùng lúc, cả bộ nhớ của bộ giới hạn.</span><span class="en">Body size, processing time, rate per client IP, concurrent password hashes, even the memory of the rate limiter itself.</span></p></div><div class="pr"><b><span class="vi">Che dữ liệu nhạy cảm</span><span class="en">Protect sensitive data</span></b><p><span class="vi">Mật khẩu băm bằng scrypt. Phiên lưu băm SHA-256, cookie HttpOnly, SameSite và Secure. Log che cookie và authorization.</span><span class="en">Passwords hashed with scrypt. Sessions store a SHA-256 hash with HttpOnly, SameSite and Secure cookies. Logs mask cookie and authorization headers.</span></p></div></div>
+          <ul class="points"><li><span class="vi">CSP và header bảo mật, kiểm tra Origin chống CSRF</span><span class="en">CSP and security headers, Origin checks against CSRF</span></li><li><span class="vi">fail2ban khóa IP dò quét, tường lửa chỉ mở 22, 80, 443</span><span class="en">fail2ban blocks scanning IPs, firewall opens only 22, 80, 443</span></li><li><span class="vi">SSH chỉ bằng khóa, mạng Docker tách lớp, container hạ quyền</span><span class="en">Key-only SSH, layered Docker networks, de-privileged containers</span></li><li><span class="vi">Chuỗi cung ứng: lockfile cố định, pnpm audit trong CI, Dependabot hằng tuần</span><span class="en">Supply chain: frozen lockfile, pnpm audit in CI, weekly Dependabot</span></li></ul>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-infra" aria-labelledby="tab-infra" hidden>
+          <h3><span class="vi">Hạ tầng gọn, có trần tài nguyên</span><span class="en">Lean infrastructure with resource ceilings</span></h3>
+          <p class="lede"><span class="vi">Mọi dịch vụ chạy trong container với trần RAM riêng, nên khi một dịch vụ lỗi thì chỉ dịch vụ đó khởi động lại thay vì kéo cả máy sập. Việc triển khai làm bằng script nên lặp lại được và không phụ thuộc trí nhớ của một người.</span><span class="en">Every service runs in a container with its own RAM ceiling, so when one fails only that service restarts instead of taking the whole machine down. Deployment is scripted, so it is repeatable and does not depend on one person remembering.</span></p>
+          <div class="logos"><span class="logo"><img src="https://cdn.simpleicons.org/docker/111111" alt="" width="22" height="22" loading="lazy">Docker</span><span class="logo"><img src="https://cdn.simpleicons.org/caddy/111111" alt="" width="22" height="22" loading="lazy">Caddy</span><span class="logo"><img src="https://cdn.simpleicons.org/linux/111111" alt="" width="22" height="22" loading="lazy">Linux</span><span class="logo"><img src="https://cdn.simpleicons.org/githubactions/111111" alt="" width="22" height="22" loading="lazy">GitHub Actions</span></div>
+          <div class="prs"><div class="pr"><b><span class="vi">Ngân sách tài nguyên</span><span class="en">Resource budget</span></b><p><span class="vi">Mỗi container có trần RAM và không dùng swap. Tổng ngân sách được cân để chừa chỗ cho bộ nhớ đệm của PostgreSQL.</span><span class="en">Each container has a RAM ceiling and no swap. The total is balanced to leave room for PostgreSQL file cache.</span></p></div><div class="pr"><b><span class="vi">Mạng tách lớp</span><span class="en">Layered networks</span></b><p><span class="vi">Mạng edge cho Caddy, web, API. Mạng data cho API và PostgreSQL, không ra Internet.</span><span class="en">An edge network for Caddy, web and API. A data network for API and PostgreSQL with no Internet access.</span></p></div><div class="pr"><b><span class="vi">Chỉ một cửa vào</span><span class="en">A single entry point</span></b><p><span class="vi">Chỉ Caddy mở cổng, lo HTTPS tự động, HSTS, nén và cache tĩnh. Các dịch vụ còn lại không tiếp xúc trực tiếp với Internet.</span><span class="en">Only Caddy opens ports, handling automatic HTTPS, HSTS, compression and static caching. Other services never face the Internet directly.</span></p></div><div class="pr"><b><span class="vi">Sống chết rõ ràng</span><span class="en">Clear lifecycle</span></b><p><span class="vi">Có health live và ready (kiểm tra cả database), tắt êm khi nhận SIGTERM, thiếu biến môi trường thì không khởi động.</span><span class="en">Live and ready health checks (including the database), graceful shutdown on SIGTERM, and a refusal to start when environment variables are missing.</span></p></div></div>
+          <ul class="points"><li><span class="vi">Docker Compose cho production, script deploy và sao lưu</span><span class="en">Docker Compose for production, with deploy and backup scripts</span></li><li><span class="vi">Biến môi trường được kiểm tra lúc khởi động, production bắt buộc https</span><span class="en">Environment validated at startup, https required in production</span></li><li><span class="vi">Không thêm thư viện nặng khi API có sẵn của Node làm được</span><span class="en">No heavy library when a built-in Node API can do the job</span></li><li><span class="vi">Việc tốn CPU hoặc RAM luôn có giới hạn chạy đồng thời</span><span class="en">CPU- or RAM-heavy work always has a concurrency limit</span></li></ul>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-qa" aria-labelledby="tab-qa" hidden>
+          <h3><span class="vi">Mỗi thay đổi đều được kiểm chứng</span><span class="en">Every change is verified</span></h3>
+          <p class="lede"><span class="vi">Một lệnh kiểm tra gom lint, luật kiến trúc, typecheck, test và build, và CI chạy đúng lệnh đó. Không có thay đổi nào được bàn giao khi chưa qua cùng một cổng chất lượng.</span><span class="en">One check command bundles lint, architecture rules, typecheck, tests and build, and CI runs that exact command. No change ships without passing the same quality gate.</span></p>
+          <div class="logos"><span class="logo"><img src="https://cdn.simpleicons.org/playwright/111111" alt="" width="22" height="22" loading="lazy">Playwright</span><span class="logo"><img src="https://cdn.simpleicons.org/biome/111111" alt="" width="22" height="22" loading="lazy">Biome</span><span class="logo"><img src="https://cdn.simpleicons.org/pnpm/111111" alt="" width="22" height="22" loading="lazy">pnpm</span><span class="logo"><img src="https://cdn.simpleicons.org/turborepo/111111" alt="" width="22" height="22" loading="lazy">Turborepo</span></div>
+          <div class="prs"><div class="pr"><b><span class="vi">Một cổng kiểm tra</span><span class="en">One quality gate</span></b><p><span class="vi">pnpm check chạy lint, kiểm tra kiến trúc, typecheck, test và build. Dev chạy ở máy, CI chạy lại đúng lệnh đó.</span><span class="en">pnpm check runs lint, architecture checks, typecheck, tests and build. Developers run it locally and CI runs the same command.</span></p></div><div class="pr"><b><span class="vi">Test đúng tầng</span><span class="en">Tests at the right layer</span></b><p><span class="vi">Use case test bằng cổng giả (nhanh, không cần database). Adapter test với PostgreSQL. Luồng chính test end-to-end bằng Playwright trên desktop và mobile.</span><span class="en">Use cases are tested with fake ports (fast, no database). Adapters are tested against PostgreSQL. Main flows run end-to-end with Playwright on desktop and mobile.</span></p></div><div class="pr"><b><span class="vi">Quyết định có lý do</span><span class="en">Decisions with reasons</span></b><p><span class="vi">Các quyết định lớn (stack, hexagonal, contracts dùng chung, phân quyền, phiên đăng nhập) được ghi thành ADR để người sau hiểu vì sao.</span><span class="en">Big decisions (stack, hexagonal, shared contracts, permissions, sessions) are recorded as ADRs so the next person knows why.</span></p></div><div class="pr"><b><span class="vi">Rà soát trước khi giao</span><span class="en">Review before handover</span></b><p><span class="vi">Kiểm tra cấu hình mặc định không an toàn, rủi ro thư viện trong lockfile và rà soát bảo mật theo từng diff.</span><span class="en">Checks for insecure defaults, dependency risk in the lockfile and a security review of each diff.</span></p></div></div>
+          <ul class="points"><li><span class="vi">Monorepo pnpm và Turborepo, build có cache</span><span class="en">pnpm and Turborepo monorepo with cached builds</span></li><li><span class="vi">Biome cho lint và định dạng, Vitest cho test đơn vị</span><span class="en">Biome for lint and formatting, Vitest for unit tests</span></li><li><span class="vi">Luật kiến trúc được kiểm tra tự động trong CI</span><span class="en">Architecture rules enforced automatically in CI</span></li><li><span class="vi">Tài liệu kiến trúc, bảo mật và triển khai đi cùng mã nguồn</span><span class="en">Architecture, security and deployment docs travel with the code</span></li></ul>
+        </div>
+        </div>
+      </div>
+
+      <div class="pat-block" id="patterns">
+        <h3 class="sub-title split"><span class="vi">Mẫu kiến trúc tham chiếu.</span><span class="en">Reference architecture patterns.</span></h3>
+        <p class="lead reveal" style="--i:1"><span class="vi">Những mẫu kiến trúc chuẩn trong ngành mà chúng tôi dùng làm khung khi bài toán đủ lớn. Chúng tôi chọn mẫu theo quy mô, không áp dụng tất cả cho mọi dự án, và nhãn trên mỗi mẫu cho biết mức đã dùng trong thực tế.</span><span class="en">Industry-standard architecture patterns we use as a framework when a problem is big enough. We choose by scale rather than applying all of them everywhere, and the label on each pattern states how far we have used it in practice.</span></p>
+        <div class="stack reveal" style="--i:1">
+      <div class="tabs" role="tablist" aria-orientation="vertical" id="patTabs">
+        <button class="tab" role="tab" id="tab-p1" aria-selected="true" aria-controls="pane-p1" tabindex="0"><i class="ph ph-arrows-split"></i><span><b>Sự kiện và outbox</b><small>CQRS, nhất quán cuối cùng</small></span></button>
+        <button class="tab" role="tab" id="tab-p2" aria-selected="false" aria-controls="pane-p2" tabindex="-1"><i class="ph ph-git-fork"></i><span><b>Gateway và BFF</b><small>Cửa vào duy nhất, dịch vụ tách bạch</small></span></button>
+        <button class="tab" role="tab" id="tab-p3" aria-selected="false" aria-controls="pane-p3" tabindex="-1"><i class="ph ph-buildings"></i><span><b>Nhiều khách thuê</b><small>Multi-tenant SaaS</small></span></button>
+        <button class="tab" role="tab" id="tab-p4" aria-selected="false" aria-controls="pane-p4" tabindex="-1"><i class="ph ph-cloud-slash"></i><span><b>Offline-first</b><small>Mobile đồng bộ bền bỉ</small></span></button>
+        <button class="tab" role="tab" id="tab-p5" aria-selected="false" aria-controls="pane-p5" tabindex="-1"><i class="ph ph-rocket-launch"></i><span><b>Pipeline phát hành</b><small>CI/CD, OTA, quay lui</small></span></button>
+        <button class="tab" role="tab" id="tab-p6" aria-selected="false" aria-controls="pane-p6" tabindex="-1"><i class="ph ph-pulse"></i><span><b>Quan sát hệ thống</b><small>Log, metric, trace, SLO</small></span></button>
+      </div>
+      <div class="panes" id="patPanes">
+        <div class="pane show" role="tabpanel" id="pane-p1" aria-labelledby="tab-p1">
+          <span class="stat st-ref"><span class="vi">Mẫu tham chiếu</span><span class="en">Reference pattern</span></span>
+          <h3><span class="vi">Sự kiện và nhất quán cuối cùng</span><span class="en">Events and eventual consistency</span></h3>
+          <p class="lede"><span class="vi">Khi một thao tác ghi phải kích hoạt nhiều việc khác (thông báo, tìm kiếm, đồng bộ), trạng thái và sự kiện được ghi trong cùng một giao dịch rồi mới phát đi. Phía đọc dựng mô hình riêng và chấp nhận nhất quán cuối cùng.</span><span class="en">When one write must trigger other work (notifications, search, sync), state and event are written in a single transaction and published afterwards. The read side builds its own model and accepts eventual consistency.</span></p>
+          <div class="dg"><div class="am-row"><div class="am-node"><i class="ph ph-user"></i><b><span class="vi">Client</span><span class="en">Client</span></b><small><span class="vi">Gửi lệnh (command)</span><span class="en">Sends a command</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-cpu"></i><b><span class="vi">API ghi</span><span class="en">Write API</span></b><small><span class="vi">Use case kiểm tra quy tắc nghiệp vụ</span><span class="en">Use case enforcing business rules</span></small></div><span class="am-link" aria-hidden="true"></span><div class="dg-group"><div class="dg-cap"><span class="vi">Một giao dịch</span><span class="en">One transaction</span></div><div class="dg-gin"><div class="am-node"><i class="ph ph-table"></i><b><span class="vi">Dữ liệu</span><span class="en">Domain data</span></b><small><span class="vi">Trạng thái mới</span><span class="en">New state</span></small></div><div class="am-node"><i class="ph ph-tray"></i><b><span class="vi">Bảng outbox</span><span class="en">Outbox table</span></b><small><span class="vi">Sự kiện chờ phát</span><span class="en">Events awaiting publish</span></small></div></div></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-arrows-clockwise"></i><b><span class="vi">Relay</span><span class="en">Relay</span></b><small><span class="vi">Polling hoặc đọc log giao dịch (CDC)</span><span class="en">Polling or transaction-log tailing (CDC)</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-queue"></i><b><span class="vi">Message broker</span><span class="en">Message broker</span></b><small><span class="vi">Giao ít nhất một lần, theo khóa</span><span class="en">At-least-once, keyed ordering</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">Phát sự kiện tới các consumer idempotent</span><span class="en">Fan out to idempotent consumers</span></em></div><div class="am-row"><div class="am-node"><i class="ph ph-funnel"></i><b><span class="vi">Projector</span><span class="en">Projector</span></b><small><span class="vi">Cập nhật mô hình đọc (tìm kiếm, cache)</span><span class="en">Updates the read model (search, cache)</span></small></div><div class="am-node"><i class="ph ph-bell"></i><b><span class="vi">Worker thông báo</span><span class="en">Notification worker</span></b><small><span class="vi">Email, push, webhook</span><span class="en">Email, push, webhooks</span></small></div><div class="am-node"><i class="ph ph-plugs-connected"></i><b><span class="vi">Dịch vụ khác</span><span class="en">Other services</span></b><small><span class="vi">Phản ứng với sự kiện, tự khử trùng lặp</span><span class="en">React to events, de-duplicate on their own</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">Phía đọc: truy vấn không đụng vào bảng ghi</span><span class="en">Read side: queries never touch the write tables</span></em></div><div class="am-row"><div class="am-node"><i class="ph ph-magnifying-glass"></i><b><span class="vi">Client</span><span class="en">Client</span></b><small><span class="vi">Gửi truy vấn (query)</span><span class="en">Sends a query</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-cpu"></i><b><span class="vi">API đọc</span><span class="en">Read API</span></b><small><span class="vi">Trả về đúng hình dạng cần hiển thị</span><span class="en">Returns exactly the shape the screen needs</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-database"></i><b><span class="vi">Mô hình đọc</span><span class="en">Read model</span></b><small><span class="vi">Nhất quán cuối cùng</span><span class="en">Eventually consistent</span></small></div></div></div>
+          <div class="dg-meta"><div><h5><span class="vi">Dùng khi</span><span class="en">Use it when</span></h5><p><span class="vi">Nhiều bên cùng phản ứng với một thay đổi, truy vấn đọc có hình dạng khác hẳn dữ liệu ghi, cần phát sự kiện mà không mất tin.</span><span class="en">Several parties react to one change, reads need a very different shape from writes, and events must never be lost.</span></p></div><div><h5><span class="vi">Đánh đổi</span><span class="en">The trade-off</span></h5><p><span class="vi">Có độ trễ nhất quán cuối cùng, thêm hạ tầng hàng đợi, và consumer phải idempotent vì sự kiện được giao ít nhất một lần.</span><span class="en">Eventual-consistency lag, extra queue infrastructure, and idempotent consumers because delivery is at-least-once.</span></p></div></div>
+          <div class="chips pr-chips"><span class="chip"><span class="vi">Ghi và sự kiện nguyên tử</span><span class="en">Atomic write and event</span></span><span class="chip"><span class="vi">Consumer idempotent</span><span class="en">Idempotent consumers</span></span><span class="chip"><span class="vi">Mô hình đọc tách riêng</span><span class="en">A separate read model</span></span><span class="chip"><span class="vi">Thứ tự theo khóa tổng hợp</span><span class="en">Ordering per aggregate key</span></span></div>
+          <div class="refs"><span><span class="vi">Tham chiếu</span><span class="en">References</span></span><a href="https://microservices.io/patterns/data/transactional-outbox" target="_blank" rel="noopener">microservices.io: Transactional outbox <span class="arrow">&rarr;</span></a><a href="https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html" target="_blank" rel="noopener">AWS Prescriptive Guidance <span class="arrow">&rarr;</span></a></div>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-p2" aria-labelledby="tab-p2" hidden>
+          <span class="stat st-part"><span class="vi">Dùng một phần: một cửa vào duy nhất (Caddy)</span><span class="en">Partly used: a single entry point (Caddy)</span></span>
+          <h3><span class="vi">API Gateway và Backend for Frontend</span><span class="en">API Gateway and Backend for Frontend</span></h3>
+          <p class="lede"><span class="vi">Một cửa vào duy nhất lo những việc chung (xác thực, giới hạn tốc độ, định tuyến, TLS) để từng dịch vụ chỉ tập trung vào nghiệp vụ. Mỗi loại client có thể có BFF riêng để dữ liệu trả về đúng hình dạng nó cần.</span><span class="en">A single entry point handles the cross-cutting work (authentication, rate limiting, routing, TLS) so each service focuses on business logic. Each client type can have its own BFF so responses match the shape it needs.</span></p>
+          <div class="dg"><div class="am-row"><div class="am-node"><i class="ph ph-browser"></i><b><span class="vi">Web</span><span class="en">Web</span></b><small><span class="vi">Trình duyệt</span><span class="en">Browser</span></small></div><div class="am-node"><i class="ph ph-device-mobile"></i><b><span class="vi">Mobile</span><span class="en">Mobile</span></b><small><span class="vi">iOS và Android</span><span class="en">iOS and Android</span></small></div><div class="am-node"><i class="ph ph-handshake"></i><b><span class="vi">Đối tác</span><span class="en">Partners</span></b><small><span class="vi">API công khai</span><span class="en">Public API</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span></div><div class="am-bar"><i class="ph ph-shield-check"></i><b><span class="vi">API Gateway</span><span class="en">API Gateway</span></b><span><span class="vi">Xác thực, giới hạn tốc độ, định tuyến, TLS, ghi log tập trung</span><span class="en">Authentication, rate limiting, routing, TLS and central logging</span></span></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">BFF cho từng loại client khi cần</span><span class="en">A BFF per client type when needed</span></em></div><div class="am-row"><div class="am-node"><i class="ph ph-identification-card"></i><b><span class="vi">Identity</span><span class="en">Identity</span></b><small><span class="vi">Người dùng, vai trò</span><span class="en">Users and roles</span></small></div><div class="am-node"><i class="ph ph-storefront"></i><b><span class="vi">Catalog</span><span class="en">Catalog</span></b><small><span class="vi">Nội dung, thực đơn</span><span class="en">Content and menus</span></small></div><div class="am-node"><i class="ph ph-receipt"></i><b><span class="vi">Orders</span><span class="en">Orders</span></b><small><span class="vi">Đơn hàng, trạng thái</span><span class="en">Orders and state</span></small></div><div class="am-node"><i class="ph ph-credit-card"></i><b><span class="vi">Payments</span><span class="en">Payments</span></b><small><span class="vi">Thanh toán, đối soát</span><span class="en">Payments and reconciliation</span></small></div></div><div class="am-bar"><i class="ph ph-queue"></i><b><span class="vi">Message bus</span><span class="en">Message bus</span></b><span><span class="vi">Sự kiện giữa các dịch vụ. Mỗi dịch vụ sở hữu cơ sở dữ liệu của mình, không đọc chéo.</span><span class="en">Events between services. Each service owns its database, with no cross reads.</span></span></div></div>
+          <div class="dg-meta"><div><h5><span class="vi">Dùng khi</span><span class="en">Use it when</span></h5><p><span class="vi">Nhiều loại client (web, mobile, đối tác), nhiều dịch vụ cần một chính sách bảo mật thống nhất.</span><span class="en">Several client types (web, mobile, partners) and several services that need one consistent security policy.</span></p></div><div><h5><span class="vi">Đánh đổi</span><span class="en">The trade-off</span></h5><p><span class="vi">Gateway là điểm phải giám sát và mở rộng, BFF thêm một lớp cần duy trì, và chia dịch vụ quá sớm sẽ làm tăng độ phức tạp vận hành.</span><span class="en">The gateway must be monitored and scaled, a BFF adds a layer to maintain, and splitting into services too early raises operational complexity.</span></p></div></div>
+          <div class="chips pr-chips"><span class="chip"><span class="vi">Xử lý mối quan tâm chung ở rìa</span><span class="en">Cross-cutting concerns at the edge</span></span><span class="chip"><span class="vi">Mỗi dịch vụ sở hữu dữ liệu của mình</span><span class="en">Each service owns its data</span></span><span class="chip"><span class="vi">Giao tiếp bất đồng bộ giữa dịch vụ</span><span class="en">Asynchronous service-to-service calls</span></span><span class="chip"><span class="vi">Hợp đồng có phiên bản</span><span class="en">Versioned contracts</span></span></div>
+          <div class="refs"><span><span class="vi">Tham chiếu</span><span class="en">References</span></span><a href="https://microservices.io/patterns/apigateway.html" target="_blank" rel="noopener">microservices.io: API Gateway <span class="arrow">&rarr;</span></a><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends" target="_blank" rel="noopener">Microsoft: Backends for Frontends <span class="arrow">&rarr;</span></a></div>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-p3" aria-labelledby="tab-p3" hidden>
+          <span class="stat st-ref"><span class="vi">Mẫu tham chiếu</span><span class="en">Reference pattern</span></span>
+          <h3><span class="vi">SaaS nhiều khách thuê (multi-tenant)</span><span class="en">Multi-tenant SaaS</span></h3>
+          <p class="lede"><span class="vi">Một hệ thống phục vụ nhiều tổ chức mà dữ liệu không lẫn vào nhau. Mức cách ly được chọn theo từng lớp (dữ liệu, tính toán, mạng), không bắt buộc đồng nhất cho cả hệ thống.</span><span class="en">One system serves many organisations without their data ever mixing. The isolation level is chosen per layer (data, compute, network) and need not be uniform across the system.</span></p>
+          <div class="dg"><div class="am-row"><div class="am-node"><i class="ph ph-globe-hemisphere-west"></i><b><span class="vi">Request</span><span class="en">Request</span></b><small><span class="vi">Subdomain hoặc claim trong token</span><span class="en">Subdomain or token claim</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-target"></i><b><span class="vi">Giải quyết tenant</span><span class="en">Tenant resolution</span></b><small><span class="vi">Gắn tenant vào ngữ cảnh mọi yêu cầu</span><span class="en">Binds the tenant to every request context</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-cpu"></i><b><span class="vi">Ứng dụng dùng chung</span><span class="en">Shared application</span></b><small><span class="vi">Một codebase, một lần triển khai</span><span class="en">One codebase, one deployment</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">Chọn mức cách ly dữ liệu theo từng khách hàng</span><span class="en">Pick data isolation per customer</span></em></div><div class="am-row"><div class="am-node"><i class="ph ph-users-three"></i><b><span class="vi">Pool</span><span class="en">Pool</span></b><small><span class="vi">Bảng dùng chung, cột tenant_id và row-level security. Cách ly thấp, chi phí thấp, vận hành dễ.</span><span class="en">Shared tables with a tenant_id column and row-level security. Low isolation, low cost, easy to run.</span></small></div><div class="am-node hi"><i class="ph ph-stack"></i><b><span class="vi">Bridge</span><span class="en">Bridge</span></b><small><span class="vi">Một cơ sở dữ liệu, mỗi tenant một schema. Cách ly vừa, chi phí vừa, di trú phức tạp hơn.</span><span class="en">One database with a schema per tenant. Medium isolation and cost, trickier migrations.</span></small></div><div class="am-node"><i class="ph ph-lock-key"></i><b><span class="vi">Silo</span><span class="en">Silo</span></b><small><span class="vi">Mỗi tenant một cơ sở dữ liệu hoặc cụm riêng. Cách ly cao, chi phí cao, vận hành nặng.</span><span class="en">A database or cluster per tenant. High isolation, high cost, heavy operations.</span></small></div></div><div class="am-bar"><i class="ph ph-scales"></i><b><span class="vi">Mô hình lai</span><span class="en">Hybrid model</span></b><span><span class="vi">Khách lớn hoặc bị quy định chặt dùng silo, khách nhỏ dùng pool, cùng một mã nguồn.</span><span class="en">Large or regulated customers on silo, small ones on pool, from the same codebase.</span></span></div></div>
+          <div class="dg-meta"><div><h5><span class="vi">Dùng khi</span><span class="en">Use it when</span></h5><p><span class="vi">Bán cùng một sản phẩm cho nhiều khách hàng, mỗi khách có yêu cầu cách ly và quy mô khác nhau.</span><span class="en">Selling one product to many customers, each with different isolation needs and scale.</span></p></div><div><h5><span class="vi">Đánh đổi</span><span class="en">The trade-off</span></h5><p><span class="vi">Cách ly càng mạnh thì chi phí và độ phức tạp vận hành càng cao. Mô hình dùng chung phụ thuộc vào kỷ luật kiểm soát truy cập.</span><span class="en">Stronger isolation means higher cost and operational complexity. The shared model depends on disciplined access control.</span></p></div></div>
+          <div class="chips pr-chips"><span class="chip"><span class="vi">Tenant có mặt trong ngữ cảnh mọi yêu cầu</span><span class="en">Tenant present in every request context</span></span><span class="chip"><span class="vi">Chặn ở database bằng RLS, không chỉ ở ứng dụng</span><span class="en">Enforced in the database with RLS, not only in the app</span></span><span class="chip"><span class="vi">Hạn mức để chặn hàng xóm ồn ào</span><span class="en">Quotas to contain noisy neighbours</span></span><span class="chip"><span class="vi">Khách lớn tách riêng, khách nhỏ dùng chung</span><span class="en">Large customers siloed, small ones pooled</span></span></div>
+          <div class="refs"><span><span class="vi">Tham chiếu</span><span class="en">References</span></span><a href="https://docs.aws.amazon.com/whitepapers/latest/saas-tenant-isolation-strategies/the-bridge-model.html" target="_blank" rel="noopener">AWS: SaaS tenant isolation strategies <span class="arrow">&rarr;</span></a><a href="https://aws.amazon.com/blogs/database/multi-tenant-data-isolation-with-postgresql-row-level-security" target="_blank" rel="noopener">AWS: PostgreSQL row-level security <span class="arrow">&rarr;</span></a></div>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-p4" aria-labelledby="tab-p4" hidden>
+          <span class="stat st-part"><span class="vi">Đã áp dụng một phần: bản nháp lưu trên máy, đồng bộ lại khi mất kết nối</span><span class="en">Partly used: drafts stored on the device and resynced after a dropped connection</span></span>
+          <h3><span class="vi">Offline-first cho ứng dụng di động</span><span class="en">Offline-first for mobile apps</span></h3>
+          <p class="lede"><span class="vi">Giao diện luôn đọc từ kho dữ liệu cục bộ và ghi vào hàng đợi đồng bộ. Mạng chỉ là chi tiết vận chuyển, nên mất kết nối không làm gián đoạn trải nghiệm.</span><span class="en">The UI always reads from the local store and writes to a sync queue. The network is only a transport detail, so losing connectivity does not interrupt the experience.</span></p>
+          <div class="dg"><div class="am-row"><div class="am-node"><i class="ph ph-device-mobile"></i><b><span class="vi">Giao diện</span><span class="en">UI</span></b><small><span class="vi">Luôn đọc từ kho cục bộ</span><span class="en">Always reads from the local store</span></small></div><div class="am-node hi"><i class="ph ph-database"></i><b><span class="vi">Kho cục bộ</span><span class="en">Local store</span></b><small><span class="vi">Nguồn dữ liệu cho UI, có bản nháp</span><span class="en">Source of truth for the UI, holds drafts</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-tray"></i><b><span class="vi">Hàng đợi đồng bộ</span><span class="en">Sync queue</span></b><small><span class="vi">Outbox cục bộ, thử lại, backoff, idempotency key</span><span class="en">Local outbox, retries, backoff, idempotency keys</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-cpu"></i><b><span class="vi">API</span><span class="en">API</span></b><small><span class="vi">Áp dụng thao tác đúng một lần</span><span class="en">Applies each operation exactly once</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-hard-drives"></i><b><span class="vi">Cơ sở dữ liệu</span><span class="en">Server DB</span></b><small><span class="vi">Nguồn sự thật phía máy chủ</span><span class="en">Server-side source of truth</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">Chiều ngược lại: kéo thay đổi theo con trỏ rồi giải quyết xung đột</span><span class="en">The way back: pull changes by cursor, then resolve conflicts</span></em></div><div class="am-row"><div class="am-node"><i class="ph ph-arrows-merge"></i><b><span class="vi">Đối soát</span><span class="en">Reconcile</span></b><small><span class="vi">Phiên bản bản ghi, last-write-wins hoặc hợp nhất theo trường</span><span class="en">Record versions, last-write-wins or field-level merge</span></small></div><div class="am-node"><i class="ph ph-lightning"></i><b><span class="vi">Cập nhật lạc quan</span><span class="en">Optimistic update</span></b><small><span class="vi">Hiện kết quả ngay, hoàn tác nếu máy chủ từ chối</span><span class="en">Show the result at once, roll back if the server refuses</span></small></div><div class="am-node"><i class="ph ph-upload-simple"></i><b><span class="vi">Tải tệp</span><span class="en">Uploads</span></b><small><span class="vi">Có tiến trình, tiếp tục được và thử lại</span><span class="en">With progress, resumable and retried</span></small></div></div></div>
+          <div class="dg-meta"><div><h5><span class="vi">Dùng khi</span><span class="en">Use it when</span></h5><p><span class="vi">Người dùng ở nơi sóng yếu, cần soạn nội dung dài (bài đăng, tin đăng, video) hoặc tải tệp lớn.</span><span class="en">Users on weak connections who compose long content (posts, listings, video) or upload large files.</span></p></div><div><h5><span class="vi">Đánh đổi</span><span class="en">The trade-off</span></h5><p><span class="vi">Phải giải quyết xung đột, thiết kế khóa idempotent cho mọi thao tác ghi và kiểm thử nhiều trạng thái mạng.</span><span class="en">Conflicts must be resolved, every write needs an idempotency key, and many network states must be tested.</span></p></div></div>
+          <div class="chips pr-chips"><span class="chip"><span class="vi">Kho cục bộ là nguồn cho UI</span><span class="en">The local store feeds the UI</span></span><span class="chip"><span class="vi">Idempotency key cho mọi thao tác ghi</span><span class="en">An idempotency key on every write</span></span><span class="chip"><span class="vi">Cập nhật lạc quan, hoàn tác khi lỗi</span><span class="en">Optimistic updates with rollback</span></span><span class="chip"><span class="vi">Đồng bộ theo con trỏ, xung đột theo phiên bản</span><span class="en">Cursor-based sync, version-based conflicts</span></span></div>
+          <div class="refs"><span><span class="vi">Tham chiếu</span><span class="en">References</span></span><a href="https://developer.android.com/topic/architecture/data-layer/offline-first" target="_blank" rel="noopener">Android: Build an offline-first app <span class="arrow">&rarr;</span></a></div>
+        </div>
+        <div class="pane" role="tabpanel" id="pane-p5" aria-labelledby="tab-p5" hidden>
+          <span class="stat st-on"><span class="vi">Đang dùng: CI, EAS Build, fastlane, TestFlight, OTA</span><span class="en">In use: CI, EAS Build, fastlane, TestFlight, OTA</span></span>
+          <h3><span class="vi">Pipeline phát hành an toàn</span><span class="en">A safe release pipeline</span></h3>
+          <p class="lede"><span class="vi">Mọi thay đổi đi qua cùng một cổng chất lượng trước khi tới người dùng. Với web và API là triển khai dần và có thể quay lui. Với mobile là kênh cửa hàng kết hợp kênh cập nhật qua mạng cho bản vá JavaScript.</span><span class="en">Every change passes the same quality gate before reaching users. For web and API that means gradual rollout with rollback. For mobile it is the store channel combined with an over-the-air channel for JavaScript patches.</span></p>
+          <div class="dg"><div class="am-row"><div class="am-node"><i class="ph ph-git-branch"></i><b><span class="vi">Commit</span><span class="en">Commit</span></b><small><span class="vi">Pull request</span><span class="en">Pull request</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-seal-check"></i><b><span class="vi">CI</span><span class="en">CI</span></b><small><span class="vi">Lint, luật kiến trúc, typecheck, test</span><span class="en">Lint, architecture rules, typecheck, tests</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-package"></i><b><span class="vi">Build</span><span class="en">Build</span></b><small><span class="vi">Image bất biến, có phiên bản</span><span class="en">Immutable, versioned image</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-flask"></i><b><span class="vi">Staging</span><span class="en">Staging</span></b><small><span class="vi">Chạy e2e trên bản giống production</span><span class="en">Runs e2e on a production-like build</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-rocket-launch"></i><b><span class="vi">Production</span><span class="en">Production</span></b><small><span class="vi">Blue/green hoặc canary</span><span class="en">Blue/green or canary</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-pulse"></i><b><span class="vi">Giám sát</span><span class="en">Monitor</span></b><small><span class="vi">Lỗi tăng thì tự quay lui</span><span class="en">Roll back when errors rise</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">Nhánh mobile</span><span class="en">Mobile branch</span></em></div><div class="am-row"><div class="am-node"><i class="ph ph-hammer"></i><b><span class="vi">Build app</span><span class="en">App build</span></b><small><span class="vi">EAS Build hoặc fastlane</span><span class="en">EAS Build or fastlane</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-airplane-tilt"></i><b><span class="vi">Kiểm thử nội bộ</span><span class="en">Internal testing</span></b><small><span class="vi">TestFlight, Play nội bộ</span><span class="en">TestFlight, Play internal track</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node hi"><i class="ph ph-storefront"></i><b><span class="vi">Cửa hàng</span><span class="en">Stores</span></b><small><span class="vi">App Store, Google Play</span><span class="en">App Store, Google Play</span></small></div><div class="am-node hi"><i class="ph ph-cloud-arrow-down"></i><b><span class="vi">Kênh OTA</span><span class="en">OTA channel</span></b><small><span class="vi">Bản vá JavaScript tới người dùng không qua duyệt, cổng cập nhật bắt buộc theo cửa hàng</span><span class="en">JavaScript patches reach users without review, with a store-aware forced-update gate</span></small></div></div></div>
+          <div class="dg-meta"><div><h5><span class="vi">Dùng khi</span><span class="en">Use it when</span></h5><p><span class="vi">Phát hành thường xuyên mà không muốn đánh đổi độ ổn định, hoặc cần sửa lỗi gấp mà không chờ duyệt cửa hàng.</span><span class="en">Frequent releases without trading away stability, or urgent fixes that cannot wait for store review.</span></p></div><div><h5><span class="vi">Đánh đổi</span><span class="en">The trade-off</span></h5><p><span class="vi">Cần đầu tư test và hạ tầng CI/CD từ sớm. OTA không thay thế được phát hành native khi đổi mã native.</span><span class="en">Tests and CI/CD need early investment. OTA cannot replace a native release when native code changes.</span></p></div></div>
+          <div class="chips pr-chips"><span class="chip"><span class="vi">Một cổng kiểm tra cho mọi thay đổi</span><span class="en">One gate for every change</span></span><span class="chip"><span class="vi">Staging giống production</span><span class="en">A production-like staging</span></span><span class="chip"><span class="vi">Quay lui nhanh hơn sửa tiến</span><span class="en">Rolling back beats fixing forward</span></span><span class="chip"><span class="vi">Cổng cập nhật bắt buộc theo trạng thái cửa hàng</span><span class="en">A forced-update gate aware of store state</span></span></div>
+          
+        </div>
+        <div class="pane" role="tabpanel" id="pane-p6" aria-labelledby="tab-p6" hidden>
+          <span class="stat st-part"><span class="vi">Đã áp dụng một phần: Sentry, log có request-id, health check</span><span class="en">Partly used: Sentry, request-id logs, health checks</span></span>
+          <h3><span class="vi">Quan sát hệ thống (observability)</span><span class="en">System observability</span></h3>
+          <p class="lede"><span class="vi">Log có cấu trúc, metric và trace cho phép trả lời những câu hỏi chưa từng được đặt ra trước khi có sự cố. Mỗi yêu cầu mang một mã tương quan xuyên qua web, API và cơ sở dữ liệu.</span><span class="en">Structured logs, metrics and traces let you answer questions nobody thought to ask before an incident. Every request carries a correlation id through web, API and database.</span></p>
+          <div class="dg"><div class="am-row"><div class="am-node"><i class="ph ph-device-mobile"></i><b><span class="vi">Mobile</span><span class="en">Mobile</span></b><small><span class="vi">Lỗi và hiệu năng (Sentry)</span><span class="en">Errors and performance (Sentry)</span></small></div><div class="am-node"><i class="ph ph-browser"></i><b><span class="vi">Web</span><span class="en">Web</span></b><small><span class="vi">Core Web Vitals, lỗi trình duyệt</span><span class="en">Core Web Vitals, browser errors</span></small></div><div class="am-node"><i class="ph ph-cpu"></i><b><span class="vi">API</span><span class="en">API</span></b><small><span class="vi">Log cấu trúc, mã request-id</span><span class="en">Structured logs, request-id</span></small></div><div class="am-node"><i class="ph ph-database"></i><b><span class="vi">Dữ liệu</span><span class="en">Data</span></b><small><span class="vi">Truy vấn chậm, kết nối</span><span class="en">Slow queries, connections</span></small></div></div><div class="dg-down" aria-hidden="true"><span></span><em><span class="vi">Một mã tương quan đi xuyên mọi lớp</span><span class="en">One correlation id across every layer</span></em></div><div class="am-bar"><i class="ph ph-funnel"></i><b><span class="vi">Thu thập</span><span class="en">Collection</span></b><span><span class="vi">Log, metric và trace qua một chuẩn chung (OpenTelemetry)</span><span class="en">Logs, metrics and traces through one standard (OpenTelemetry)</span></span></div><div class="dg-down" aria-hidden="true"><span></span></div><div class="am-row"><div class="am-node hi"><i class="ph ph-chart-line-up"></i><b><span class="vi">Dashboard</span><span class="en">Dashboards</span></b><small><span class="vi">Theo SLO: độ sẵn sàng, độ trễ</span><span class="en">Against SLOs: availability, latency</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-bell-ringing"></i><b><span class="vi">Cảnh báo</span><span class="en">Alerts</span></b><small><span class="vi">Theo triệu chứng người dùng thấy</span><span class="en">On symptoms users feel</span></small></div><span class="am-link" aria-hidden="true"></span><div class="am-node"><i class="ph ph-notebook"></i><b><span class="vi">Quy trình sự cố</span><span class="en">Incident process</span></b><small><span class="vi">Runbook, postmortem không đổ lỗi</span><span class="en">Runbooks and blameless postmortems</span></small></div></div></div>
+          <div class="dg-meta"><div><h5><span class="vi">Dùng khi</span><span class="en">Use it when</span></h5><p><span class="vi">Hệ thống có nhiều thành phần cần xác định nguyên nhân gốc nhanh, hoặc có cam kết mức dịch vụ (SLO).</span><span class="en">Systems with many components that need fast root-cause analysis, or with service level objectives (SLOs).</span></p></div><div><h5><span class="vi">Đánh đổi</span><span class="en">The trade-off</span></h5><p><span class="vi">Tốn chi phí lưu trữ, và nhiễu cảnh báo nếu không đặt ngưỡng theo SLO.</span><span class="en">Storage cost, and alert noise unless thresholds follow SLOs.</span></p></div></div>
+          <div class="chips pr-chips"><span class="chip"><span class="vi">Mã tương quan cho mỗi yêu cầu</span><span class="en">A correlation id per request</span></span><span class="chip"><span class="vi">Cảnh báo theo triệu chứng, không theo từng chỉ số</span><span class="en">Alert on symptoms, not on every metric</span></span><span class="chip"><span class="vi">Che dữ liệu nhạy cảm trong log</span><span class="en">Mask sensitive data in logs</span></span><span class="chip"><span class="vi">Health check live và ready tách bạch</span><span class="en">Separate live and ready health checks</span></span></div>
+          <div class="refs"><span><span class="vi">Tham chiếu</span><span class="en">References</span></span><a href="https://opentelemetry.io/docs/concepts/observability-primer/" target="_blank" rel="noopener">OpenTelemetry: observability primer <span class="arrow">&rarr;</span></a></div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-wrap">
+      <h2 class="title split"><span class="vi">Cách chúng tôi làm việc.</span><span class="en">How we work.</span></h2>
+      <ol class="flow reveal" id="flow">
+        <li style="--i:0"><h4><span class="vi">Phân tích</span><span class="en">Analysis</span></h4><p><span class="vi">Chốt phạm vi, nội dung và tiêu chí nghiệm thu bằng văn bản.</span><span class="en">Scope, content and acceptance criteria agreed in writing.</span></p><span class="get"><b><span class="vi">Bạn nhận được</span><span class="en">You receive</span></b><span class="vi">Tài liệu phạm vi và tiêu chí nghiệm thu.</span><span class="en">A scope document and acceptance criteria.</span></span></li>
+        <li style="--i:1"><h4><span class="vi">Demo từng đợt</span><span class="en">Staged demos</span></h4><p><span class="vi">Demo sớm và nhiều lần, sửa trực tiếp theo góp ý.</span><span class="en">Early and frequent demos, adjusted live from feedback.</span></p><span class="get"><b><span class="vi">Bạn nhận được</span><span class="en">You receive</span></b><span class="vi">Bản chạy được để dùng thử sau mỗi đợt.</span><span class="en">A working build to try after every stage.</span></span></li>
+        <li style="--i:2"><h4><span class="vi">Kiểm thử</span><span class="en">Testing</span></h4><p><span class="vi">Test tự động trên desktop và mobile, rà soát bảo mật.</span><span class="en">Automated tests on desktop and mobile, plus a security review.</span></p><span class="get"><b><span class="vi">Bạn nhận được</span><span class="en">You receive</span></b><span class="vi">Kết quả kiểm thử và danh sách lỗi đã xử lý.</span><span class="en">Test results and a list of fixed issues.</span></span></li>
+        <li style="--i:3"><h4><span class="vi">Triển khai</span><span class="en">Go-live</span></h4><p><span class="vi">Lên máy chủ thật, có script deploy và sao lưu.</span><span class="en">Live on a real server with deploy and backup scripts.</span></p><span class="get"><b><span class="vi">Bạn nhận được</span><span class="en">You receive</span></b><span class="vi">Hệ thống chạy thật, hướng dẫn dùng, script deploy.</span><span class="en">A live system, usage guide and deploy scripts.</span></span></li>
+        <li style="--i:4"><h4><span class="vi">Bảo hành</span><span class="en">Support</span></h4><p><span class="vi">Theo dõi tốc độ, an toàn hệ thống và sửa lỗi sau bàn giao.</span><span class="en">Speed, system safety and bug fixes after handover.</span></p><span class="get"><b><span class="vi">Bạn nhận được</span><span class="en">You receive</span></b><span class="vi">Sửa lỗi và hỗ trợ trong thời hạn đã thỏa thuận.</span><span class="en">Fixes and support for the agreed period.</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGAGEMENT ================= -->
+<section class="pad" id="engage">
+  <div class="wrap">
+    <h2 class="title split"><span class="vi">Hình thức hợp tác.</span><span class="en">Ways to work together.</span></h2>
+    <p class="lead reveal" style="--i:1"><span class="vi">Chọn cách phù hợp với giai đoạn của sản phẩm. Phạm vi và chi phí được báo theo từng dự án.</span><span class="en">Pick what fits your product stage. Scope and cost are quoted per project.</span></p>
+    <div class="eng">
+      <article class="em em-a reveal" style="--i:0"><i class="ph ph-package wm"></i><div class="ic"><i class="ph ph-package"></i></div>
+        <h3><span class="vi">Dự án trọn gói</span><span class="en">Fixed-scope project</span></h3>
+        <p class="for"><span class="vi">Phù hợp khi sản phẩm có phạm vi rõ ràng: website doanh nghiệp, MVP, ứng dụng mới.</span><span class="en">Best when the scope is clear: a business website, an MVP or a new app.</span></p>
+        <ul>
+          <li><span class="vi">Phạm vi và tiêu chí nghiệm thu chốt bằng văn bản</span><span class="en">Scope and acceptance criteria agreed in writing</span></li>
+          <li><span class="vi">Demo từng đợt, sửa trực tiếp theo góp ý</span><span class="en">Staged demos, adjusted live from feedback</span></li>
+          <li><span class="vi">Bàn giao mã nguồn, tài liệu và hướng dẫn sử dụng</span><span class="en">Handover of source code, documentation and usage guide</span></li>
+          <li><span class="vi">Một đội lo cả web, app và backend, không phải ghép nhiều bên</span><span class="en">One team for web, apps and backend, no juggling vendors</span></li>
+          <li><span class="vi">Kiểm thử tự động và rà soát bảo mật trước khi bàn giao</span><span class="en">Automated tests and a security review before handover</span></li>
+          <li><span class="vi">Hướng dẫn đội nội dung tự cập nhật qua CMS</span><span class="en">Training for the content team to update through the CMS</span></li>
+          <li><span class="vi">Triển khai lên máy chủ thật kèm script deploy và sao lưu</span><span class="en">Deployment to a real server with deploy and backup scripts</span></li>
+        </ul></article>
+      <article class="em em-b reveal" style="--i:1"><i class="ph ph-users-three wm"></i><div class="ic"><i class="ph ph-users-three"></i></div>
+        <h3><span class="vi">Đội ngũ theo tháng</span><span class="en">Monthly dedicated team</span></h3>
+        <p class="for"><span class="vi">Phù hợp khi sản phẩm đang phát triển và cần thêm nhân lực web, mobile hoặc backend.</span><span class="en">Best when a product is growing and needs extra web, mobile or backend capacity.</span></p>
+        <ul>
+          <li><span class="vi">Làm việc trực tiếp cùng đội của bạn, cập nhật tiến độ thường xuyên</span><span class="en">Work directly with your team with regular progress updates</span></li>
+          <li><span class="vi">Tăng hoặc giảm quy mô theo nhu cầu</span><span class="en">Scale up or down as needed</span></li>
+        </ul></article>
+      <article class="em em-c reveal" style="--i:2"><i class="ph ph-wrench wm"></i><div class="ic"><i class="ph ph-wrench"></i></div>
+        <h3><span class="vi">Bảo trì và hỗ trợ</span><span class="en">Maintenance and support</span></h3>
+        <p class="for"><span class="vi">Phù hợp khi sản phẩm đã chạy và cần có người theo dõi, sửa lỗi, cập nhật.</span><span class="en">Best when a product is live and needs someone to monitor, fix and update it.</span></p>
+        <ul>
+          <li><span class="vi">Theo dõi lỗi và hiệu năng, cập nhật bảo mật, phát hành bản vá</span><span class="en">Error and performance monitoring, security updates, patch releases</span></li>
+          <li><span class="vi">Thời hạn và phạm vi ghi rõ trong hợp đồng</span><span class="en">Term and scope written into the contract</span></li>
+        </ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="pad" id="faq">
+  <div class="wrap faq">
+    <div class="faq-side">
+      <h2 class="title split"><span class="vi">Câu hỏi thường gặp.</span><span class="en">Frequently asked questions.</span></h2>
+      <p class="lead reveal" style="--i:1"><span class="vi">Những điều khách hàng thường hỏi trước khi bắt đầu một dự án.</span><span class="en">What clients usually ask before starting a project.</span></p>
+    </div>
+    <div class="acc reveal" style="--i:1" id="faq-list">
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Mã nguồn thuộc về ai?</span><span class="en">Who owns the source code?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Thuộc về khách hàng. Khi nghiệm thu, chúng tôi bàn giao toàn bộ mã nguồn, tài liệu và quyền truy cập để hệ thống vận hành độc lập.</span><span class="en">The client does. At acceptance we hand over all source code, documentation and the access needed to run the system independently.</span></p></div></div></div></div>
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Thông tin dự án có được bảo mật không?</span><span class="en">Is project information kept confidential?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Có. Chúng tôi sẵn sàng ký NDA và không công khai dự án khi khách hàng chưa đồng ý. Đó cũng là lý do nhiều dự án không được hiển thị trên trang này.</span><span class="en">Yes. We are happy to sign an NDA and never publish a project without the client's consent. That is also why many projects are not shown on this page.</span></p></div></div></div></div>
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Làm việc và báo cáo tiến độ như thế nào?</span><span class="en">How do you work and report progress?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Demo sớm và nhiều lần, sửa trực tiếp theo góp ý. Trước nghiệm thu có một vòng kiểm tra để xử lý lỗi và chỉnh nhỏ.</span><span class="en">Early and frequent demos, adjusted live from feedback. Before acceptance there is a review round to fix bugs and make small adjustments.</span></p></div></div></div></div>
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Một đội có làm được cả web, app và backend không?</span><span class="en">Can one team do web, apps and backend?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Có. Cùng một đội làm website (Next.js, React), ứng dụng iOS và Android (React Native) và API (Node.js, Python), nên giao diện và dữ liệu khớp nhau từ đầu.</span><span class="en">Yes. One team builds websites (Next.js, React), iOS and Android apps (React Native) and APIs (Node.js, Python), so interface and data fit together from day one.</span></p></div></div></div></div>
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Sau bàn giao có hỗ trợ không?</span><span class="en">Is there support after handover?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Có bảo hành sau nghiệm thu và có thể ký gói bảo trì riêng. Thời hạn và phạm vi được ghi trong hợp đồng.</span><span class="en">Yes. There is a warranty after acceptance and a separate maintenance plan is available. Term and scope are written into the contract.</span></p></div></div></div></div>
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Vì sao ưu tiên công nghệ phổ biến?</span><span class="en">Why favour mainstream technology?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Công nghệ phổ biến dễ bàn giao, dễ tìm người tiếp quản và dễ kiểm thử. Khách hàng không bị phụ thuộc vào một công cụ hiếm hoặc vào riêng chúng tôi.</span><span class="en">Mainstream technology is easier to hand over, to staff and to test. Clients are not tied to a rare tool or to us alone.</span></p></div></div></div></div>
+        <div class="acc-item"><button class="acc-head" type="button" aria-expanded="false"><span class="acc-title"><b><span class="vi">Chi phí được tính như thế nào?</span><span class="en">How is cost calculated?</span></b></span><span class="acc-plus"><i class="ph ph-plus"></i></span></button>
+          <div class="acc-body"><div><div class="acc-inner"><p class="acc-answer"><span class="vi">Tùy hình thức hợp tác: trọn gói theo phạm vi đã chốt, hoặc theo tháng cho đội ngũ. Gửi mô tả dự án bên dưới để nhận báo giá.</span><span class="en">It depends on the model: fixed price for an agreed scope, or monthly for a dedicated team. Send a project description below to get a quote.</span></p></div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="pad contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="split"><span class="vi">Bạn có dự án cần làm?</span><span class="en">Have a project in mind?</span></h2>
+      <div class="row reveal" style="--i:1">
+        <a class="btn accent" href="mailto:duan.dev.it@gmail.com" data-magnet><span class="vi">Liên hệ</span><span class="en">Contact</span><span class="arrow">&rarr;</span></a>
+        <a class="mail" href="mailto:duan.dev.it@gmail.com">duan.dev.it@gmail.com</a>
+      </div>
+    </div>
+    <form class="brief reveal" id="briefForm" style="--i:1" novalidate>
+      <div class="two">
+        <div><label for="bName"><span class="vi">Họ tên</span><span class="en">Your name</span></label><input id="bName" name="name" type="text" autocomplete="name"></div>
+        <div><label for="bContact"><span class="vi">Email hoặc số điện thoại</span><span class="en">Email or phone</span></label><input id="bContact" name="contact" type="text" autocomplete="email"></div>
+      </div>
+      <fieldset><legend><span class="vi">Bạn cần làm gì?</span><span class="en">What do you need?</span></legend>
+        <div class="pickers">
+          <label><input type="checkbox" name="type" value="Website"><span>Website</span></label>
+          <label><input type="checkbox" name="type" value="App iOS/Android"><span><span class="vi">App iOS và Android</span><span class="en">iOS and Android app</span></span></label>
+          <label><input type="checkbox" name="type" value="Web app / CRM"><span>Web app, CRM</span></label>
+          <label><input type="checkbox" name="type" value="Backend / API"><span>Backend, API</span></label>
+          <label><input type="checkbox" name="type" value="Other"><span><span class="vi">Khác</span><span class="en">Other</span></span></label>
+        </div></fieldset>
+      <div><label for="bTime"><span class="vi">Thời gian mong muốn</span><span class="en">Preferred timeline</span></label>
+        <select id="bTime" name="time"><option value="" data-vi="Chưa rõ" data-en="Not sure yet">Chưa rõ</option><option value="Dưới 1 tháng" data-vi="Dưới 1 tháng" data-en="Under 1 month">Dưới 1 tháng</option><option value="1 đến 3 tháng" data-vi="1 đến 3 tháng" data-en="1 to 3 months">1 đến 3 tháng</option><option value="Trên 3 tháng" data-vi="Trên 3 tháng" data-en="Over 3 months">Trên 3 tháng</option></select></div>
+      <div><label for="bMsg"><span class="vi">Mô tả ngắn về dự án</span><span class="en">A short description of the project</span></label><textarea id="bMsg" name="message"></textarea></div>
+      <button class="btn primary" type="submit" data-magnet><span class="vi">Gửi yêu cầu</span><span class="en">Send request</span><span class="arrow">&rarr;</span></button>
+      <p class="hint"><span class="vi">Thông tin sẽ được mở trong ứng dụng email của bạn để gửi đi.</span><span class="en">Your details open in your email app, ready to send.</span></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span class="foot-brand"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14A874"/><stop offset="1" stop-color="#06573B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#lgf)"/><path d="M12 25a9 9 0 1 1 17.4 3.2C26.5 34.6 17.6 38.8 12 46.5h19" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M54 31.2a9.8 9.8 0 1 0 0 13.6" fill="none" stroke="#fff" stroke-width="5.6" stroke-linecap="round"/><circle cx="53.5" cy="22" r="3" fill="#8FF0C4"/></svg>&copy; 2026 <span data-team>2cStuTeam</span></span><span><span class="vi">Website và ứng dụng di động</span><span class="en">Websites and mobile apps</span></span></div>
+</footer>
+</div>
+</div>
+
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ===== Edit here ===== */
+  var TEAM_NAME = '2cStuTeam';
+  /* ===================== */
+
+  var qs = function (s, r) { return (r || document).querySelector(s); };
+  var qsa = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still = /[?&]still\b/.test(location.search);
+
+  // team name + document title
+  qsa('[data-team]').forEach(function (n) { n.textContent = TEAM_NAME; });
+  document.title = TEAM_NAME + ' Portfolio';
+
+  // language toggle
+  var root = document.documentElement;
+  function setLang(l) {
+    root.lang = l;
+    qsa('option[data-vi]').forEach(function (o) { var t = l === 'en' ? o.dataset.en : o.dataset.vi; o.textContent = t; o.value = o.dataset.vi === 'Chưa rõ' ? '' : t; });
+    try { localStorage.setItem('pf-lang', l); } catch (e) {}
+  }
+  var saved = null; try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'vi');
+  qsa('.lang button').forEach(function (b) { b.addEventListener('click', function () { setLang(b.dataset.l); }); });
+
+  // marquee: duplicate once for a seamless loop
+  var track = qs('#techTrack');
+  qsa('img', track).slice().forEach(function (img) { var c = img.cloneNode(true); c.alt = ''; c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+
+  // split titles into words for a masked word-by-word reveal
+  qsa('.split').forEach(function (h) {
+    qsa('.vi, .en', h).forEach(function (lang) {
+      var words = lang.textContent.trim().split(/[ \t\r\n]+/);
+      lang.setAttribute('aria-label', words.join(' '));
+      lang.innerHTML = words.map(function (w, k) { return '<span class="w" aria-hidden="true"><i style="--k:' + k + '">' + w + '</i></span>'; }).join(' ');
+    });
+  });
+
+  // reveal on view (IntersectionObserver, no scroll listener)
+  var items = qsa('.reveal, .split, .preveal');
+  if (reduce || still || !('IntersectionObserver' in window)) {
+    items.forEach(function (n) { n.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: .01, rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (n) { io.observe(n); });
+  }
+
+  // accordions: case studies and FAQ
+  qsa('.acc-item').forEach(function (item) {
+    var btn = qs('.acc-head', item);
+    btn.addEventListener('click', function () {
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  // project brief form: builds an email draft, no server needed (works on GitHub Pages)
+  (function () {
+    var form = qs('#briefForm'); if (!form) return;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(form), vi = document.documentElement.lang !== 'en';
+      var types = d.getAll('type').join(', ') || '-';
+      var name = (d.get('name') || '').toString().trim(), contact = (d.get('contact') || '').toString().trim();
+      var subject = (vi ? 'Yêu cầu dự án' : 'Project request') + (name ? ' - ' + name : '');
+      var body = (vi ? 'Xin chào,\n\nTôi muốn trao đổi về một dự án.\n\n' : 'Hello,\n\nI would like to talk about a project.\n\n') +
+        (vi ? 'Họ tên: ' : 'Name: ') + (name || '-') + '\n' +
+        (vi ? 'Liên hệ: ' : 'Contact: ') + (contact || '-') + '\n' +
+        (vi ? 'Loại dự án: ' : 'Project type: ') + types + '\n' +
+        (vi ? 'Thời gian mong muốn: ' : 'Timeline: ') + ((d.get('time') || '').toString() || '-') + '\n\n' +
+        (vi ? 'Mô tả:\n' : 'Description:\n') + ((d.get('message') || '').toString().trim() || '-');
+      window.location.href = 'mailto:duan.dev.it@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    });
+  })();
+
+  // hamburger menu (phones and small tablets)
+  (function () {
+    var nav = qs('.nav'), btn = qs('#menuBtn'); if (!nav || !btn) return;
+    function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(!nav.classList.contains('open')); });
+    qsa('#navLinks a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) set(false); });
+  })();
+
+  // staged reveal for architecture diagrams
+  var seqEls = qsa('.dg, .archmap');
+  seqEls.forEach(function (el) {
+    el.classList.add('seq');
+    var parts = qsa('.am-node, .am-bar, .am-link, .dg-down, .dg-group, .am-rail span', el);
+    var step = Math.max(60, Math.min(130, Math.round(1900 / Math.max(parts.length, 1))));
+    el.style.setProperty('--st', step + 'ms');
+    parts.forEach(function (n, i) { n.style.setProperty('--k', i); });
+  });
+  qsa('.panel .foot .chip').forEach(function (c, i, all) { c.style.setProperty('--c', Array.prototype.indexOf.call(c.parentNode.children, c)); });
+  // tab panes: index their items so they cascade in
+  qsa('.pane').forEach(function (p) {
+    qsa('.stat, h3, .lede, .logo, .pr, .points li, .dg-meta > div, .pr-chips .chip, .refs', p).forEach(function (n, i) { n.style.setProperty('--k', Math.min(i, 24)); });
+  });
+  if (!reduce && !still && 'IntersectionObserver' in window) {
+    root.classList.add('anim');
+    var narrow = window.matchMedia('(max-width: 960px)').matches;
+    var seqIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !e.target.classList.contains('play')) {
+          requestAnimationFrame(function () { e.target.classList.add('play'); });
+        }
+      });
+    }, { threshold: .2 });
+    var partIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting && !e.target.classList.contains('seen')) {
+          requestAnimationFrame(function () { e.target.classList.add('seen'); });
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    seqEls.forEach(function (el) {
+      if (narrow) {
+        // phone: diagrams are very tall, so each block reveals as it scrolls into view
+        el.classList.add('solo', 'play');
+        qsa('.am-node, .am-bar, .am-link, .dg-down, .dg-group, .am-rail span', el).forEach(function (n) { n.style.setProperty('--k', 0); partIO.observe(n); });
+      } else { seqIO.observe(el); }
+    });
+  }
+
+  // tabbed panels (technology and reference patterns): click and arrow keys
+  function initTabs(tabSel, paneSel) {
+    var tabs = qsa(tabSel), panes = qsa(paneSel);
+    if (!tabs.length) return;
+    function select(i, focus) {
+      tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      panes.forEach(function (p, k) { var on = k === i; p.hidden = !on; p.classList.toggle('show', on); if (!on) { qsa('.seq', p).forEach(function (d) { d.classList.remove('play'); }); qsa('.seen', p).forEach(function (d) { d.classList.remove('seen'); }); } });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('keydown', function (e) {
+        var n = tabs.length;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % n, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + n) % n, true); }
+      });
+    });
+  }
+  initTabs('#techTabs .tab', '#techPanes .pane');
+  initTabs('#patTabs .tab', '#patPanes .pane');
+
+  // Lenis smooth scroll (falls back to native scrolling if the script is blocked)
+  if (!reduce && window.Lenis) {
+    var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+    var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    qsa('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href'), el = id.length > 1 ? qs(id) : null;
+        if (el) { e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : el, { offset: id === '#top' ? 0 : -96 }); }
+      });
+    });
+  }
+
+  if (reduce) return;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!fine) return;
+
+  // page background: soft light and highlighted grid follow the cursor
+  (function () {
+    var bg = qs('.page-bg'); if (!bg) return;
+    var tx = 0, ty = 0, queued = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY; bg.classList.add('live');
+      if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; bg.style.setProperty('--mx', tx + 'px'); bg.style.setProperty('--my', ty + 'px'); }); }
+    }, { passive: true });
+  })();
+
+  // hero parallax: pointer drives CSS variables, layers move by their own factor
+  var hero = qs('#hero'), stage = hero;
+  hero.addEventListener('pointermove', function (e) {
+    var r = hero.getBoundingClientRect();
+    stage.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+    stage.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+  });
+  hero.addEventListener('pointerleave', function () { stage.style.setProperty('--px', 0); stage.style.setProperty('--py', 0); });
+
+  // tilt + spotlight on cards
+  qsa('[data-tilt]').forEach(function (c) {
+    var strength = c.classList.contains('panel') ? 4 : 5;
+    c.addEventListener('pointermove', function (e) {
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--ry', ((x - .5) * strength).toFixed(2) + 'deg');
+      c.style.setProperty('--rx', ((.5 - y) * strength).toFixed(2) + 'deg');
+      c.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+      c.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+    });
+    c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+
+  // magnetic buttons
+  qsa('[data-magnet]').forEach(function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .22).toFixed(1) + 'px');
+      b.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .3).toFixed(1) + 'px');
+    });
+    b.addEventListener('pointerleave', function () { b.style.setProperty('--mx', '0px'); b.style.setProperty('--my', '0px'); });
+  });
+})();
+</script>
+</body>
+</html>
