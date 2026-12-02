@@ -1,23 +1,27 @@
 # 2cStuTeam portfolio
 
-One-page bilingual (VI/EN) portfolio site. Plain HTML, CSS and JS, no build step.
+Trang portfolio một trang, song ngữ Việt/Anh. HTML, CSS, JS thuần, không build.
+Trang chạy tại: https://levanduandut.github.io/2cstuteam-portfolio/
 
-- `index.html` is the whole site (styles and script are inline).
-- `portfolio-assets/` holds the screenshots and app icons.
-- Edit the team name in the script at the bottom of `index.html` (`TEAM_NAME`).
+- `index.html`: toàn bộ trang (CSS và JS nằm trong file).
+- `portfolio-assets/`: ảnh chụp dự án và icon app.
+- `AGENTS.md`, `CLAUDE.md`, `.claude/`: **quy tắc cho AI** (Claude Code và các AI khác) để sửa trang mà không làm hỏng ý đồ.
+- `docs/UI-RULES.md`, `docs/CODE-RULES.md`: quy tắc giao diện và mã nguồn.
+- `scripts/check.mjs`: kiểm tra tự động, chạy `node scripts/check.mjs` trước khi đẩy.
 
-## Run locally
+## Chạy thử
 
 ```
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000
+Mở http://localhost:8000
 
-## Publish on GitHub Pages
+## Quy trình sửa
 
-1. Push this folder to a GitHub repository (branch `main`).
-2. Repository Settings, Pages, Source: "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. The site appears at `https://<user>.github.io/<repo>/`.
+1. Tạo nhánh: `git switch -c ten-viec`.
+2. Sửa (nếu dùng Claude Code, mở bằng `claude` trong thư mục này, nó tự đọc `CLAUDE.md` và `.claude/`).
+3. `node scripts/check.mjs` phải báo `OK`, rồi xem ở 1440px và 390px.
+4. Đẩy nhánh, mở Pull Request. Chủ repo gộp vào `main` thì trang tự cập nhật sau khoảng một phút.
 
-All asset paths are relative, so it works under a sub-path.
+Trang này công khai: không đưa tên khách NDA, giá, hợp đồng hay thông tin cá nhân vào repo.
