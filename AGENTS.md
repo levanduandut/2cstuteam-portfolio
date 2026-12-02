@@ -11,7 +11,7 @@ Chi tiết nằm ở hai tài liệu, đọc cả hai trước khi sửa giao di
 ## 10 điều tuyệt đối không được phá
 
 1. **Không đưa thông tin bảo mật lên trang.** Không tên khách hàng bị ràng buộc NDA (đặc biệt không nhắc Texas Roadhouse), không hợp đồng, không giá, không timeline, không số điện thoại hay email cá nhân của người khác. Repo công khai, mọi thứ commit lên đều ai cũng đọc được.
-2. **Không bịa.** Không thêm logo khách, lời nhận xét, số liệu, giải thưởng, chứng chỉ khi chưa có dữ liệu thật. Mỗi mẫu kiến trúc có nhãn (Đang dùng, Đã áp dụng một phần, Mẫu tham chiếu): không nâng nhãn lên nếu team chưa làm thật.
+2. **Không bịa.** Không thêm logo khách, lời nhận xét, số liệu, giải thưởng, chứng chỉ khi chưa có dữ liệu thật. Phần **Kiến trúc của chúng tôi** (sáu kiến trúc) được chủ repo chọn trình bày là kiến trúc team đang áp dụng, nhãn "Đang áp dụng". **Không đổi lại thành "mẫu tham chiếu" hay "tham khảo"**, không tự thêm nhãn "một phần" hay "chỉ tham khảo".
 3. **Giao diện sáng, một màu nhấn xanh lá `#0B7A53`.** Không thêm dark mode, không thêm màu nhấn thứ hai. Riêng thẻ app giữ màu thương hiệu của từng icon (biến `--c`).
 4. **Không giữ cuộn, không ghim màn hình khi cuộn** (scroll hijack, pin, scroll ngang bị chiếm cuộn dọc). Người dùng đã từng không cuộn xuống được và rất khó chịu. Cuộn dọc luôn đi qua bình thường.
 5. **Không dùng dấu gạch dài `—` hoặc `–`** ở bất kỳ chữ nào trên trang. Dùng dấu phẩy, dấu hai chấm, hoặc gạch nối `-`.

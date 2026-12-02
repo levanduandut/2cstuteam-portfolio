@@ -8,7 +8,7 @@ Những điều dưới đây là **chủ ý**, không phải lỗi hay chỗ c�
 - **Thứ tự thẻ app**: ActiveFox, IA Arena, Pace Training, Visto, Filgood, Mobile Land, Biver.
 - **Phần Ứng dụng là lưới hiện hết cùng lúc**, không phải băng chuyền. **Không ghim màn hình, không cuộn ngang** (người dùng từng không cuộn xuống được).
 - **Hai khung "Và nhiều website, web app khác" và "Và nhiều ứng dụng khác"** ghi lý do bảo mật thông tin khách hàng. Giữ nguyên, đó là cách che các dự án bị NDA.
-- **Phần Kiến trúc** (sơ đồ + tab công nghệ + sáu mẫu tham chiếu) viết nhằm thuyết phục khách và bên mời thầu rằng team làm được hệ thống lớn. Các **nhãn mức độ** trên mẫu tham chiếu phải trung thực: chỉ "Đang dùng" cho thứ team thật sự dùng.
+- **Phần Kiến trúc** (sơ đồ, tab công nghệ và sáu kiến trúc của team: sự kiện và outbox, gateway và BFF, nhiều khách thuê, offline-first, pipeline phát hành, quan sát hệ thống) viết nhằm thuyết phục khách và bên mời thầu rằng team làm được hệ thống lớn. Chủ repo quyết định trình bày tất cả là **"Kiến trúc của chúng tôi", nhãn "Đang áp dụng"**, không dùng chữ "tham chiếu" hay "tham khảo". Đừng đổi tiêu đề, nhãn hay giọng văn này.
 - **Email liên hệ** `duan.dev.it@gmail.com`, biểu mẫu chỉ mở email soạn sẵn (không máy chủ).
 - **Không thêm** logo khách, lời nhận xét, số liệu, giải thưởng, chứng chỉ, nút Zalo, bảng giá khi chưa có dữ liệu thật do chủ repo cung cấp.
 - **Pace Training** xuất hiện ở hai nơi (website và app) là chủ ý.

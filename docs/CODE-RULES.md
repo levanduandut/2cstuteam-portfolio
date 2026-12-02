@@ -38,7 +38,7 @@ CSS tự ẩn bên không dùng theo `<html lang>`. Quy tắc:
 
 **Case study** (`#cases-list`): mỗi mục là `.acc-item` gồm tiêu đề và bốn phần Bài toán, Cách làm, Công nghệ, Kết quả. Chỉ viết điều có thật, mô tả sản phẩm, **không ghi "ai làm gì"** và không ghi số liệu chưa kiểm chứng.
 
-**Tab kiến trúc / mẫu tham chiếu**: một nút `.tab` đi cùng một `.pane` theo cặp `id="tab-x"` và `id="pane-x"`. Sơ đồ dùng `.dg`, `.am-node`, `.am-link`, `.am-bar`. Mỗi mẫu có nhãn `.stat` (`st-on`, `st-part`, `st-ref`) phải phản ánh đúng mức đã dùng thật.
+**Tab kiến trúc**: một nút `.tab` đi cùng một `.pane` theo cặp `id="tab-x"` và `id="pane-x"`. Sơ đồ dùng `.dg`, `.am-node`, `.am-link`, `.am-bar`. Mỗi mẫu có nhãn `.stat` dùng `st-on` ("Đang áp dụng"). Đây là chủ ý của chủ repo: trình bày là kiến trúc của team, không viết kiểu "tham chiếu". Đừng đổi.
 
 **FAQ**: một `.acc-item` với `.acc-answer`. Câu trả lời là cam kết với khách, chỉ viết điều team thật sự làm.
 
